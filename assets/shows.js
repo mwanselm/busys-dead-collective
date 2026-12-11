@@ -1,4 +1,16 @@
-/* ======================= EDIT SHOWS HERE =======================
+/* ================================================================
+   SITE SETTINGS FOR BUSY'S DEAD COLLECTIVE
+   Everything that changes from week to week lives in this one file:
+     1. SHOWS      (the show list)
+     2. VIDEOS     (YouTube videos)
+     3. INSTAGRAM  (Instagram link)
+     4. AD_REELS   (example Meta ad edits shown in the press kit)
+   Both index.html and epk.html read from here. You should not need
+   to edit the HTML pages for these updates.
+   ================================================================ */
+
+
+/* ======================= 1. SHOWS =======================
    This one list feeds both pages:
      - index.html shows upcoming dates
      - epk.html shows recent (past) dates for bookers
@@ -25,6 +37,34 @@ const SHOWS = [
   { date: "2026-06-14", venue: "(Le) Poisson Rouge", city: "Greenwich Village", note: "Season of What festival w/ High Time", tickets: "", status: "" }
 ];
 /* ============================================================= */
+
+
+/* ======================= 2. VIDEOS =======================
+   YouTube videos shown on both pages. "id" is the part after "v="
+   in a YouTube link: https://www.youtube.com/watch?v=THIS_PART
+   Leave id "" and that video is skipped. With no ids, the Watch
+   sections stay hidden.
+=============================================================== */
+const VIDEOS = [
+  { id: "", caption: "Live at The Sultan Room, Brooklyn" },
+  { id: "", caption: "Live at Union Pool, Brooklyn" }
+];
+
+
+/* ======================= 3. INSTAGRAM ======================= */
+const INSTAGRAM = "https://www.instagram.com/busysdeadcollective/";
+
+
+/* ======================= 4. AD_REELS =======================
+   Example Instagram reels from our paid Meta ads, embedded in the
+   press kit's "We Promote Our Shows" section (epk.html only).
+   Use the reel's full link. Two or three works best.
+   Remove all entries and the section hides itself.
+=============================================================== */
+const AD_REELS = [
+  { url: "https://www.instagram.com/busysdeadcollective/reel/DeKbntvOEc9/", caption: "Ad edit, October 2026" },
+  { url: "https://www.instagram.com/busysdeadcollective/reel/Df7giU8x5OD/", caption: "Ad edit, November 2026" }
+];
 
 
 /* Shared helpers: no need to edit below this line. */
