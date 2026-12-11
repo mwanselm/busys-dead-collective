@@ -1,1 +1,362 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Busy's Dead Collective | Electronic Press Kit (EPK)</title>
+  <meta name="description" content="Official Electronic Press Kit for Busy's Dead Collective — Brooklyn & NYC Grateful Dead, JGB, and psychedelic jam collective." />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-hover: #212630;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e07a5f;
+      --accent-secondary: #81b29a;
+      --border: #2a2f3a;
+      --max-w: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 0 20px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 48px 0 80px;
+    }
+
+    /* Header / Hero */
+    header {
+      text-align: center;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      border: 1px solid var(--accent-secondary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f1115;
+    }
+
+    .btn-primary:hover {
+      background: #eb8c73;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--accent-secondary);
+      margin-bottom: 8px;
+    }
+
+    p + p {
+      margin-top: 14px;
+    }
+
+    /* Video Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Two-column Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    ul.clean-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Quote */
+    blockquote {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #e5e7eb;
+    }
+
+    blockquote footer {
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Asset Links */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .asset-link {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      color: var(--text);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .asset-link:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      text-decoration: none;
+    }
+
+    .asset-title {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .asset-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer.page-footer {
+      text-align: center;
+      padding-top: 32px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO -->
+    <header>
+      <div class="badge">Electronic Press Kit &bull; Brooklyn, NY</div>
+      <h1>Busy's Dead Collective</h1>
+      <p class="tagline">
+        Grassroots Brooklyn &amp; NYC collective reimagining the Grateful Dead and Jerry Garcia Band songbook with deep cuts, fringe improv, and jamtronica turns.
+      </p>
+      <div class="cta-row">
+        <a href="mailto:YOUR_EMAIL@https://example.com" class="btn btn-primary">Book the Band</a>
+        <a href="#watch" class="btn btn-secondary">Watch Live</a>
+        <a href="#assets" class="btn btn-secondary">Press Assets &amp; Rider</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-secondary">Instagram</a>
+      </div>
+    </header>
+
+    <!-- WATCH & LISTEN -->
+    <section id="watch">
+      <h2>Watch &amp; Listen</h2>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-wrapper">
+            <!-- Replace VIDEO_ID_1 with your actual YouTube video ID -->
+            <iframe src="https://youtube.com" title="Busy's Dead Collective Live Video 1" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-caption">Live at The Sultan Room — Brooklyn, NY (Replace with song title &amp; date)</div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrapper">
+            <!-- Replace VIDEO_ID_2 with your actual YouTube video ID -->
+            <iframe src="https://youtube.com" title="Busy's Dead Collective Live Video 2" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-caption">Live at Union Pool — Brooklyn, NY (Replace with song title &amp; date)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIO -->
+    <section id="bio">
+      <h2>About the Collective</h2>
+      <p>
+        <strong>Short Bio:</strong> Busy's Dead Collective is a grassroots Brooklyn and NYC tribute collective dedicated to the music of the Grateful Dead and Jerry Garcia Band. Known for multi-set shows, deep cuts, community spirit, and adventurous improvisation—including occasional jamtronica turns and themed nights—the collective brings high-energy live sets to New York's staple rooms and DIY gatherings.
+      </p>
+      <p>
+        Rooted in Brooklyn's live music scene, the group approaches the Dead and JGB catalog with a blend of reverence, spontaneity, and fringe exploration. Rather than sticking strictly to predictable setlists, the band weaves signature tunes, deep cuts, acoustic/JGB sets, palindrome sets, and special tribute concepts—such as <em>SyD's KyDs</em> honoring Syd Barrett—into dynamic multi-set nights. Beyond the stage, the collective builds community around its shows with Shakedown vendor pop-ups, clothing drives, DJ sets, and collaborative bills across NYC.
+      </p>
+    </section>
+
+    <!-- VENUES & PRESS -->
+    <section id="highlights">
+      <h2>Live Highlights &amp; Scene</h2>
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <div class="card">
+          <h3>Notable NYC &amp; Brooklyn Venues</h3>
+          <ul class="clean-list">
+            <li>Brooklyn Bowl</li>
+            <li>(Le) Poisson Rouge</li>
+            <li>The Sultan Room</li>
+            <li>Union Pool</li>
+            <li>Ponyboy</li>
+            <li>Skinny Dennis</li>
+            <li>Bowery Palace</li>
+            <li>Sleepwalk</li>
+            <li>Bar Freda</li>
+            <li>The Keep</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Format &amp; Special Sets</h3>
+          <ul class="clean-list">
+            <li>2-Set / Multi-Set Shows</li>
+            <li>Grateful Dead &amp; JGB</li>
+            <li>Jamtronica / Fringe Improv</li>
+            <li>Acoustic &amp; Palindrome Sets</li>
+            <li>SyD's KyDs (Syd Barrett Tribute)</li>
+            <li>Shakedown Pop-Ups &amp; Collabs</li>
+          </ul>
+        </div>
+      </div>
+
+      <blockquote>
+        "Adventurous live sets that lean into jamtronica alongside strong guitar work... a staple of Brooklyn's grassroots Dead scene."
+        <footer>&mdash; NYC Jam Community &amp; Live Audience Notes (Replace or add promoter quotes here)</footer>
+      </blockquote>
+    </section>
