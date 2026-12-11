@@ -11,6 +11,7 @@ This README is the handoff document. It's written so that a person or an AI assi
 | Page | Audience | Purpose |
 |---|---|---|
 | `index.html` | **Fans** | Short and fun. Upcoming shows are visible without scrolling, plus Follow on Instagram, the "Vibe" cards, and videos once added. **No booking or press content**, apart from one small footer link to the press kit. |
+| `setlists.html` | **Fans** | Every setlist, searchable by song, venue or year. It has song stats ("played at N shows"), clickable songs, year and "with recordings" filters, shareable links to each show, and an Archive.org player for shows that have recordings. |
 | `epk.html` | **Promoters, venues, sound engineers** | Electronic press kit: bio, highlights, rooms played, upcoming and recent shows, booking contact, logos and brand colors, full technical rider (stage plot, input list, monitor mixes), and the PDF rider download. |
 
 Keep that split. Booking buttons, sold-out credentials, and tech info belong on `epk.html`, not the landing page.
@@ -23,10 +24,12 @@ Keep that split. Booking buttons, sold-out credentials, and tech info belong on 
 /
 ├── index.html                 Landing page (fans)
 ├── epk.html                   Press kit (promoters)
+├── setlists.html              Searchable setlist archive (fans)
 ├── Busys_Dead_Collective_Technical_Rider_2026.pdf   Rider PDF; the press kit links to this exact name at root level
 ├── README.md                  This file
 ├── assets/
-│   ├── shows.js               ← ALL SITE SETTINGS: shows, videos, Instagram link, ad reels. Shared by both pages.
+│   ├── shows.js               ← ALL SITE SETTINGS: shows, videos, Instagram link, ad reels, banner venues. Shared by all pages.
+│   ├── setlists.js            ← ALL SETLISTS (and Archive.org recording links). Feeds setlists.html.
 │   ├── wordmark.webp          Hand-drawn wordmark (used at the top of epk.html)
 │   ├── logo-full.webp         Full logo, used in the Logos section
 │   ├── crystal-ball.webp      Crystal ball illustration (cards, footer, about)
@@ -61,8 +64,28 @@ Edit **`assets/shows.js`**, and only that file. One line per show:
 ### Add YouTube videos
 In **`assets/shows.js`**, section 2 `VIDEOS`, fill in `id` with the part after `v=` in a YouTube URL (`https://www.youtube.com/watch?v=THIS_PART`). The video appears on **both** pages. The Watch sections and the Watch nav link stay hidden until at least one `id` is set.
 
+### Change the scrolling banner (main page)
+In **`assets/shows.js`**, section 5 `VENUES`, list the names that scroll across the banner on `index.html`.
+
 ### Change the Instagram link
 In **`assets/shows.js`**, section 3 `INSTAGRAM`. Every Instagram link and button on both pages uses it. If the handle itself changes, also search both HTML files for the visible text `@busysdeadcollective`.
+
+### Add a setlist
+Edit **`assets/setlists.js`**. Copy an existing `{ ... },` block and change it. The instructions at the top of the file cover the format:
+- `date`: `"YYYY-MM-DD"`, or `"YYYY-MM"` if only the month is known.
+- `recording`: optional Archive.org link. The show gets a "Recording" badge and a **Listen to this show** player.
+- In song lines:
+  - a `>` at the end means a segue
+  - `[square brackets]` hold a note, like `[inverted]` or `[ending only]`
+  - a line starting with `--` is a label inside a set, like `-- Acoustic --`
+  - initials in `{curly braces}` say who sang it, like `"Jack Straw {M} >"` or `{M,B}` for two singers. This is optional; shows without initials just don't show vocal credits.
+- **Singer key:** the `SINGERS` list at the top of `setlists.js` maps initials to names, e.g. `B: "Name"`. While a name is blank, the page shows only the initial. Visitors turn credits on with the **"Show who sang"** switch, which only appears once at least one show has initials.
+- **Spell song titles the same way every time** (the full official title, e.g. `Truckin'`, `The Greatest Story Ever Told`, `Dancing in the Street`). Search and the "played at N shows" counts group songs by title.
+- `Jam`, `Drums` and `Space` aren't counted as songs.
+- **Archive.org recordings:** the track list maps onto sets like this:
+  - "Tuning" tracks mark the gap between sets
+  - "Encore Break" marks the encore
+  - leave out tuning and break tracks
 
 ### Change the example ad reels (press kit)
 In **`assets/shows.js`**, section 4 `AD_REELS`, list full Instagram reel links with a short caption. They're embedded in the press kit's **"We Promote Our Shows"** section using Instagram's official embed. Reels must be public to display. If Instagram's embed doesn't load, each one falls back to a "Watch on Instagram" link. Remove every entry and the section hides itself.
@@ -74,7 +97,7 @@ In **`assets/shows.js`**, section 4 `AD_REELS`, list full Instagram reel links w
 Follow these rules when you help update this site.
 
 1. **Read this whole README first.** Then read the specific file you're about to change.
-2. **Routine updates touch only `assets/shows.js`:** shows, ticket links, sold-out/free status, videos, the Instagram link, ad reels. Don't edit `index.html` or `epk.html` for these.
+2. **Routine updates touch only `assets/shows.js`** (shows, ticket links, sold-out/free status, videos, the Instagram link, ad reels, banner venues) **and `assets/setlists.js`** (setlists and recordings). Don't edit `index.html` or `epk.html` for these.
 3. **When editing `assets/shows.js`, keep it valid JavaScript:**
    - each entry is `{ ... },` with double quotes
    - dates are `"YYYY-MM-DD"`
@@ -125,6 +148,13 @@ Follow these rules when you help update this site.
 - **Verified credentials:** sold out Union Pool and The Sultan Room. Annual Dead Night at The Sultan Room (Jan 11, 2025, with DJ Eat Records). Season of What festival at (Le) Poisson Rouge (June 14, 2026, co-presented with High Time, DJ Matt Lilly).
 - **No invented quotes or testimonials.** An earlier draft had a made-up "community" quote and it was deliberately removed. Add press quotes only if they're real and attributed.
 - **Scrolling banner songs** on the landing page come from a real setlist (Bowery Palace, 11/28/2026).
+- **Setlist notes:**
+  - Singer names for B, M, T and K aren't filled in yet. Vocal credits exist so far for 10/17/26 (Sultan Room Rooftop) and 7/18/24 (Sleepwalk).
+  - The Sleepwalk setlist doc is titled "7/18" but its heading says "7/16"; it's stored as 2024-07-18.
+  - Skinny Dennis (10/31/23) and Ponyboy (6/11/23) have no neighborhood filled in.
+  - Where an Archive.org track list and the band's own posted setlist disagree, the band's setlist wins (for example, 6/7/25 and 8/21/25).
+  - For the **6/14/26 (Le) Poisson Rouge** show, "With High Time" lists what the band played with High Time, from High Time's marked-up setlist.
+  - Set breaks for the Archive.org shows were inferred from the "Tuning" and "Encore Break" tracks.
 - **Unconfirmed show details:**
   - Alphaville is listed as Bushwick, Brooklyn and wasn't checked.
   - The Jan 2, 2027 Alphaville after-party set time is TBA ("Late night").
