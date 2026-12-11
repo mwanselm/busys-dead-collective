@@ -368,7 +368,7 @@
         <li><a href="#shows">Shows</a></li>
         <li data-needs-video><a href="#watch">Watch</a></li>
         <li class="hide-sm"><a href="#vibe">The Vibe</a></li>
-        <li><a class="pill" href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Follow</a></li>
+        <li><a class="pill" data-ig href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Follow</a></li>
       </ul>
     </div>
   </nav>
@@ -380,7 +380,7 @@
         <p class="shout">The Dead &amp; JGB, <em>played loose</em> &amp; <em>played long!</em></p>
         <p class="sub">Multi-set nights of Dead and Jerry deep cuts in Brooklyn and around NYC. Bring your dancing shoes.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Follow @busysdeadcollective</a>
+          <a class="btn btn-primary" data-ig href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Follow @busysdeadcollective</a>
         </div>
       </div>
 
@@ -389,7 +389,7 @@
         <ul class="shows" id="upcoming"></ul>
         <div class="empty" id="no-shows" hidden>
           <strong>New dates coming soon!</strong>
-          Follow <a href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">@busysdeadcollective</a> to hear first.
+          Follow <a data-ig href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">@busysdeadcollective</a> to hear first.
         </div>
       </section>
     </div>
@@ -432,7 +432,7 @@
   <footer>
     <img src="assets/crystal-ball.webp" alt="" width="64" height="64" />
     <div class="links">
-      <a href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Instagram</a>
+      <a data-ig href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Instagram</a>
     </div>
     <p>&copy; 2026 Busy's Dead Collective &bull; Brooklyn, NY</p>
     <p class="pro">Venues &amp; promoters: <a href="epk.html">press kit &amp; booking</a></p>
@@ -441,13 +441,9 @@
   <!-- Shows live in assets/shows.js (shared with the press kit) -->
   <script src="assets/shows.js"></script>
   <script>
-    /* YouTube IDs (the part after "v=" in the link). Blank = the Watch section stays hidden. */
-    const VIDEOS = [
-      { id: "", caption: "Live at The Sultan Room" },
-      { id: "", caption: "Live at Union Pool" }
-    ];
-
+    /* Videos, shows and the Instagram link are set in assets/shows.js */
     (function () {
+      document.querySelectorAll("[data-ig]").forEach(el => el.href = INSTAGRAM);
       const upcoming = BDC.upcoming();
       document.getElementById("upcoming").innerHTML = BDC.render(upcoming, false);
       document.getElementById("no-shows").hidden = upcoming.length > 0;
