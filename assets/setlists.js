@@ -1,0 +1,669 @@
+/* ================================================================
+   SETLISTS FOR BUSY'S DEAD COLLECTIVE
+   Feeds setlists.html. The page sorts shows by date, so the order
+   here doesn't matter (newest first is easiest to keep tidy).
+
+   One block per show:
+   {
+     date:  "YYYY-MM-DD"   (or "YYYY-MM" if you only know the month)
+     venue: "Venue name",
+     city:  "Neighborhood",
+     event: "Optional event name",
+     notes: "Optional note about the night",
+     recording: "Optional Archive.org link, e.g. https://archive.org/details/...",
+     sets: [
+       { name: "Set 1", songs: [ "Song", "Song >", "Song" ] },
+       { name: "Set 2", songs: [ ... ] },
+       { name: "Encore", songs: [ ... ] }
+     ]
+   },
+
+   How to write a song line:
+     "Scarlet Begonias >"              a ">" at the end means it segued into the next song
+     "Playing in the Band [inverted]"  anything in [square brackets] is a note
+     "Jack Straw {M}"                  initials in {curly braces} = who sang it (optional)
+     "Jack Straw {M,B}"                more than one singer: separate with commas
+     "-- Acoustic --"                  a line starting with "--" is a label inside a set
+
+   Order inside a line doesn't matter: "Jack Straw [reprise] {M} >" works.
+
+   Spell songs the same way every time (use the full title, e.g.
+   "Truckin'" not "Truckin"), so searching and the "times played"
+   counts stay accurate.
+   ================================================================ */
+
+
+/* ---------- Singer key ----------
+   The initials used in {curly braces} above. Fill in names to show
+   them in the key ("B" stays "B" until you add a name).
+   Shows without {initials} simply don't show singer credits. */
+const SINGERS = {
+  B: "",
+  M: "",
+  T: "",
+  K: ""
+};
+
+
+const SETLISTS = [
+  {
+    date: "2026-10-17",
+    venue: "The Sultan Room Rooftop",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "The Golden Road (To Unlimited Devotion) {B} >",
+        "Me and My Uncle {M} >",
+        "Mexicali Blues {M}",
+        "Hard to Handle {T}",
+        "Crazy Fingers {B}",
+        "Jack Straw {M} >",
+        "Passenger {M} >",
+        "Jack Straw {M}",
+        "Brown-Eyed Women {B}"
+      ]},
+      { name: "Set 2", songs: [
+        "Chinatown Shuffle {T}",
+        "Midnight Moonlight {B}",
+        "Let It Grow {M}",
+        "Think {K}",
+        "Rhapsody in Red {B} >",
+        "Estimated Prophet {M} >",
+        "Dupree's Diamond Blues {B} >",
+        "Around and Around {M}"
+      ]}
+    ]
+  },
+  {
+    date: "2026-08-27",
+    venue: "The Cobra Club",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Beat It On Down the Line",
+        "Bertha [jam before the second verse]",
+        "Built to Last",
+        "Easy Wind",
+        "Lazy Lightning >",
+        "Playing in the Band [inverted] >",
+        "Supplication",
+        "-- Acoustic --",
+        "Dire Wolf",
+        "Dark Hollow"
+      ]},
+      { name: "Set 2", songs: [
+        "Struggling Man",
+        "Alligator >",
+        "Truckin' [unfinished] >",
+        "Morning Dew >",
+        "Truckin' >",
+        "China Cat Sunflower >",
+        "I Know You Rider"
+      ]},
+      { name: "Encore", songs: [
+        "U.S. Blues"
+      ]}
+    ]
+  },
+  {
+    date: "2026-06-14",
+    venue: "(Le) Poisson Rouge",
+    city: "Greenwich Village",
+    event: "Season of What festival",
+    notes: "Co-presented with High Time. We joined High Time for part of their set, then played the third set.",
+    recording: "",
+    sets: [
+      { name: "With High Time", songs: [
+        "The Other One >",
+        "Drums >",
+        "Space >",
+        "Peggy-O",
+        "Don't Ease Me In",
+        "Hell in a Bucket"
+      ]},
+      { name: "Set 3", songs: [
+        "Run for the Roses",
+        "Dancing in the Street",
+        "The Way You Do the Things You Do",
+        "The Greatest Story Ever Told >",
+        "Stella Blue",
+        "New Speedway Boogie >",
+        "Dancing in the Street"
+      ]},
+      { name: "Encore", songs: [
+        "Tangled Up in Blue"
+      ]}
+    ]
+  },
+  {
+    date: "2026-04-11",
+    venue: "Union Pool",
+    city: "Williamsburg, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Jam >",
+        "The Wheel >",
+        "Samson and Delilah",
+        "It's All Over Now",
+        "When Push Comes to Shove",
+        "Help on the Way >",
+        "Slipknot! [ending only]",
+        "Franklin's Tower",
+        "Around and Around"
+      ]},
+      { name: "Set 2", songs: [
+        "Shakedown Street",
+        "Victim or the Crime",
+        "My Sisters and Brothers",
+        "Cassidy",
+        "Catfish John",
+        "The Music Never Stopped",
+        "King Solomon's Marbles"
+      ]}
+    ]
+  },
+  {
+    date: "2026-01-24",
+    venue: "The Sultan Room",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "The recording credits Kara Cavanaugh alongside the band.",
+    recording: "https://archive.org/details/buys-dead-collective-2026-1-24",
+    sets: [
+      { name: "Set 1", songs: [
+        "Playing in the Band >",
+        "Viola Lee Blues",
+        "Jack Straw >",
+        "Passenger >",
+        "Jack Straw",
+        "He's Gone",
+        "Here Comes Sunshine"
+      ]},
+      { name: "Set 2", songs: [
+        "Lonesome and a Long Way from Home >",
+        "Jam >",
+        "My Brother Esau",
+        "Black-Throated Wind",
+        "Alligator >",
+        "Terrapin Station >",
+        "Good Lovin'",
+        "I Need a Miracle >",
+        "Playing in the Band"
+      ]},
+      { name: "Encore", songs: [
+        "One More Saturday Night"
+      ]}
+    ]
+  },
+  {
+    date: "2025-11-22",
+    venue: "Union Pool",
+    city: "Williamsburg, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Hell in a Bucket",
+        "Mission in the Rain",
+        "Cumberland Blues",
+        "Strange Man",
+        "Let It Grow",
+        "Mighty High",
+        "Deal"
+      ]},
+      { name: "Set 2", songs: [
+        "The Way You Do the Things You Do",
+        "Lazy Lightning >",
+        "Supplication",
+        "Wharf Rat >",
+        "Walking the Dog",
+        "St. Stephen >",
+        "Not Fade Away >",
+        "St. Stephen",
+        "My Brother Esau"
+      ]},
+      { name: "Encore", songs: [
+        "Feel Like a Stranger"
+      ]}
+    ]
+  },
+  {
+    date: "2025-08-21",
+    venue: "The Sultan Room Rooftop",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "https://archive.org/details/buys-dead-collective-2025-8-21",
+    sets: [
+      { name: "Set 1", songs: [
+        "Cream Puff War",
+        "Sugar Magnolia >",
+        "Cosmic Charlie >",
+        "Turn On Your Love Light >",
+        "Hey Little One >",
+        "Sunshine Daydream",
+        "Valerie"
+      ]},
+      { name: "Set 2", songs: [
+        "Cats Under the Stars >",
+        "Playing in the Band >",
+        "High Time",
+        "Tore Up Over You",
+        "Throwing Stones >",
+        "The Other One >",
+        "Throwing Stones",
+        "Waiting for a Miracle >",
+        "Shakedown Street >",
+        "Playing in the Band [reprise]"
+      ]}
+    ]
+  },
+  {
+    date: "2025-06-07",
+    venue: "Union Pool",
+    city: "Williamsburg, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "https://archive.org/details/busysdeadcollectiveunionpool6725",
+    sets: [
+      { name: "Set 1", songs: [
+        "Let It Rock >",
+        "Big River",
+        "Lonesome and a Long Way from Home >",
+        "Dancing in the Street [inverted] >",
+        "Comes a Time >",
+        "Lonesome and a Long Way from Home"
+      ]},
+      { name: "Set 2", songs: [
+        "Jam >",
+        "Dark Star >",
+        "Foolish Heart [inverted]",
+        "Cassidy >",
+        "Dark Star >",
+        "Cassidy"
+      ]},
+      { name: "Encore", songs: [
+        "Blow Away",
+        "The Greatest Story Ever Told >",
+        "U.S. Blues"
+      ]}
+    ]
+  },
+  {
+    date: "2025-04-25",
+    venue: "Sugar Mouse",
+    city: "Manhattan",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set", songs: [
+        "Casey Jones",
+        "China Cat Sunflower >",
+        "I Know You Rider",
+        "Jack Straw >",
+        "Scarlet Begonias >",
+        "Eyes of the World [inverted] >",
+        "Fire on the Mountain >",
+        "Eyes of the World >",
+        "Scarlet Begonias >",
+        "Jack Straw"
+      ]},
+      { name: "Encore", songs: [
+        "Bertha",
+        "Not Fade Away >",
+        "Goin' Down the Road Feeling Bad",
+        "Feel Like a Stranger"
+      ]}
+    ]
+  },
+  {
+    date: "2025-03-29",
+    venue: "The Sultan Room",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Built to Last",
+        "Rhapsody in Red",
+        "Slipknot! >",
+        "Help on the Way >",
+        "Slipknot! >",
+        "New Speedway Boogie >",
+        "Rhapsody in Red",
+        "My Brother Esau",
+        "Brown-Eyed Women"
+      ]},
+      { name: "Set 2", songs: [
+        "Hell in a Bucket",
+        "Mama Tried",
+        "When I Paint My Masterpiece",
+        "Let It Grow >",
+        "The Wheel >",
+        "Samson and Delilah >",
+        "Drums >",
+        "Space >",
+        "Stella Blue",
+        "Around and Around"
+      ]},
+      { name: "Set 3", songs: [
+        "After Midnight >",
+        "Eleanor Rigby >",
+        "After Midnight",
+        "That's What Love Will Make You Do",
+        "Feel Like a Stranger"
+      ]}
+    ]
+  },
+  {
+    date: "2025-02-22",
+    venue: "Union Pool",
+    city: "Williamsburg, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "It Ain't No Use",
+        "Playing in the Band >",
+        "West L.A. Fadeaway >",
+        "Shakedown Street >",
+        "Uncle John's Band [inverted] >",
+        "Playing in the Band"
+      ]},
+      { name: "Set 2", songs: [
+        "Run for the Roses",
+        "Estimated Prophet >",
+        "Ramble On Rose",
+        "The Music Never Stopped",
+        "Must Have Been the Roses",
+        "Feel Like a Stranger",
+        "They Love Each Other"
+      ]},
+      { name: "Encore", songs: [
+        "One More Saturday Night"
+      ]}
+    ]
+  },
+  {
+    date: "2025-01-11",
+    venue: "The Sultan Room",
+    city: "Bushwick, Brooklyn",
+    event: "Annual Dead Night",
+    notes: "With DJ Eat Records.",
+    recording: "https://archive.org/details/Busys-Dead-Collective-1-11-25",
+    sets: [
+      { name: "Set 1", songs: [
+        "Cold Rain and Snow",
+        "Lay Down Sally",
+        "Cats Under the Stars >",
+        "The Greatest Story Ever Told [inverted] >",
+        "Cats Under the Stars",
+        "Dire Wolf"
+      ]},
+      { name: "Set 2", songs: [
+        "Unbroken Chain",
+        "Get Out of My Life, Woman",
+        "Truckin' >",
+        "Breadbox >",
+        "Space >",
+        "China Doll >",
+        "Dancing in the Street >",
+        "Truckin' >",
+        "Don't Let Go"
+      ]},
+      { name: "Encore", songs: [
+        "Magnificent Sanctuary Band >",
+        "Deal"
+      ]}
+    ]
+  },
+  {
+    date: "2024-10-05",
+    venue: "Home Sweet Home",
+    city: "Lower East Side, Manhattan",
+    event: "Ways and Means",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Beat It On Down the Line",
+        "Help on the Way >",
+        "Slipknot! [part 1] >",
+        "Dancing in the Street [inverted] >",
+        "He's Gone >",
+        "Slipknot! [part 2] >",
+        "Franklin's Tower >",
+        "My Brother Esau",
+        "Deal"
+      ]},
+      { name: "Set 2", songs: [
+        "Black-Throated Wind",
+        "Estimated Prophet >",
+        "Scarlet Begonias >",
+        "Space >",
+        "St. Stephen >",
+        "The Eleven >",
+        "Stella Blue >",
+        "Scarlet Begonias [reprise]",
+        "The Greatest Story Ever Told >",
+        "One More Saturday Night"
+      ]},
+      { name: "Encore", songs: [
+        "It Ain't No Use >",
+        "Feel Like a Stranger"
+      ]}
+    ]
+  },
+  {
+    date: "2024-09-26",
+    venue: "The Keep",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "Set 1 was a palindrome: Cumberland Blues > Not Fade Away > Morning Dew > Not Fade Away > Cumberland Blues.",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Built to Last",
+        "Cumberland Blues >",
+        "Not Fade Away >",
+        "Morning Dew >",
+        "Not Fade Away >",
+        "Cumberland Blues",
+        "Expressway to Your Heart",
+        "Deal"
+      ]},
+      { name: "Set 2", songs: [
+        "Run for the Roses",
+        "Uncle John's Band >",
+        "Throwing Stones >",
+        "The Other One >",
+        "Row Jimmy >",
+        "Throwing Stones",
+        "The Greatest Story Ever Told",
+        "Feel Like a Stranger"
+      ]},
+      { name: "Encore", songs: [
+        "Touch of Grey"
+      ]}
+    ]
+  },
+  {
+    date: "2024-07-18",
+    venue: "Sleepwalk",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Samson and Delilah {M}",
+        "Friend of the Devil [slow] {B}",
+        "Might as Well {B}",
+        "The Greatest Story Ever Told {M}",
+        "Althea {B}",
+        "Crazy Fingers {M}",
+        "The Music Never Stopped {M}"
+      ]},
+      { name: "Set 2", songs: [
+        "Me and My Uncle {M}",
+        "Ramble On Rose {B}",
+        "Don't Let Go {B} >",
+        "Estimated Prophet {M} >",
+        "Don't Let Go {B}",
+        "Black-Throated Wind {T}",
+        "That's What Love Will Make You Do {M}"
+      ]},
+      { name: "Encore", songs: [
+        "Built to Last {B}"
+      ]}
+    ]
+  },
+  {
+    date: "2024-04-23",
+    venue: "Bar Freda",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Promised Land",
+        "Midnight Moonlight",
+        "Jack Straw >",
+        "New Speedway Boogie [inverted] >",
+        "Jack Straw [ending]",
+        "Run for the Roses",
+        "Blow Away"
+      ]},
+      { name: "Set 2", songs: [
+        "Expressway to Your Heart",
+        "Uncle John's Band >",
+        "Big River",
+        "Scarlet Begonias >",
+        "Space >",
+        "Stella Blue >",
+        "Breadbox"
+      ]}
+    ]
+  },
+  {
+    date: "2024-03-07",
+    venue: "Sleepwalk",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "New Minglewood Blues",
+        "Finders Keepers",
+        "Big Boss Man",
+        "West L.A. Fadeaway",
+        "The Harder They Come",
+        "Cassidy"
+      ]},
+      { name: "Set 2", songs: [
+        "Rhapsody in Red",
+        "Playing in the Band",
+        "Feel Like a Stranger [inverted]",
+        "Bird Song [Snow & Rain]",
+        "Playing in the Band"
+      ]},
+      { name: "Encore", songs: [
+        "Touch of Grey"
+      ]}
+    ]
+  },
+  {
+    date: "2023-10-31",
+    venue: "Skinny Dennis",
+    city: "",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set", songs: [
+        "Sugar Magnolia >",
+        "The Music Never Stopped",
+        "Mission in the Rain >",
+        "Throwing Stones >",
+        "Death Don't Have No Mercy >",
+        "Turn On Your Love Light",
+        "Dire Wolf",
+        "Werewolves of London >",
+        "Sugar Magnolia"
+      ]},
+      { name: "Encore", songs: [
+        "Tore Up Over You"
+      ]}
+    ]
+  },
+  {
+    date: "2023-07-09",
+    venue: "The Sultan Room",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set", songs: [
+        "Help on the Way >",
+        "Slipknot! >",
+        "Feel Like a Stranger >",
+        "Brown-Eyed Women",
+        "Me and My Uncle",
+        "Bird Song >",
+        "Slipknot! [ending] >",
+        "Franklin's Tower",
+        "Not Fade Away"
+      ]},
+      { name: "Encore", songs: [
+        "U.S. Blues"
+      ]}
+    ]
+  },
+  {
+    date: "2023-06-11",
+    venue: "Ponyboy",
+    city: "",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Finders Keepers",
+        "Sugaree",
+        "Mama Tried",
+        "They Love Each Other",
+        "Jack-a-Roe",
+        "Cumberland Blues",
+        "Around and Around"
+      ]},
+      { name: "Set 2", songs: [
+        "Dancing in the Street >",
+        "After Midnight >",
+        "Eleanor Rigby >",
+        "After Midnight",
+        "El Paso >",
+        "Big River",
+        "New Speedway Boogie >",
+        "He's Gone >",
+        "The Other One >",
+        "Dancing in the Street"
+      ]}
+    ]
+  }
+];
