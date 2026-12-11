@@ -1,13 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Busy's Dead Collective | Electronic Press Kit (EPK)</title>
-  <meta name="description" content="Official Electronic Press Kit for Busy's Dead Collective — Brooklyn & NYC Grateful Dead, JGB, and psychedelic jam collective." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>Busy's Dead Collective | Press Kit</title>
+  <meta name="description" content="Busy's Dead Collective — Brooklyn's Grateful Dead and Jerry Garcia Band collective. Sold out Union Pool and The Sultan Room. Booking, live video, and technical rider." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Busy's Dead Collective | Press Kit" />
+  <meta property="og:description" content="Brooklyn's Grateful Dead and JGB collective. Sold out Union Pool and The Sultan Room." />
+  <!-- Add a band photo for link previews (texts, Instagram DMs, email): <meta property="og:image" content="https://YOUR-SITE/photo.jpg" /> -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B9%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0f1115;
       --surface: #181b22;
       --surface-hover: #212630;
@@ -15,15 +22,15 @@
       --muted: #9ca3af;
       --accent: #e07a5f;
       --accent-secondary: #81b29a;
+      --loud: #6ea8ff;
+      --loud-bg: rgba(110, 168, 255, 0.13);
       --border: #2a2f3a;
       --max-w: 920px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -33,25 +40,26 @@
       padding: 0 20px;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 56px 0 80px; }
 
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 48px 0 80px;
-    }
-
-    /* Header / Hero */
-    header {
+    /* Hero */
+    header.hero {
       text-align: center;
-      padding-bottom: 40px;
+      padding-bottom: 44px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -68,25 +76,32 @@
     }
 
     h1 {
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      line-height: 1.1;
+      margin-bottom: 14px;
     }
 
     .tagline {
       font-size: 1.15rem;
       color: var(--muted);
-      max-width: 660px;
-      margin: 0 auto 24px;
+      max-width: 620px;
+      margin: 0 auto 18px;
     }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
+    .hero-note {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(224, 122, 95, 0.12);
+      border: 1px solid rgba(224, 122, 95, 0.4);
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin-bottom: 28px;
     }
+
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
     .btn {
       display: inline-block;
@@ -94,39 +109,17 @@
       border-radius: 6px;
       font-weight: 600;
       font-size: 0.95rem;
-      transition: background 0.2s ease, transform 0.15s ease;
+      transition: background 0.2s ease;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #0f1115;
-    }
+    .btn-primary { background: var(--accent); color: #0f1115; }
+    .btn-primary:hover { background: #eb8c73; text-decoration: none; }
 
-    .btn-primary:hover {
-      background: #eb8c73;
-      text-decoration: none;
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      text-decoration: none;
-    }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--surface-hover); text-decoration: none; }
 
     /* Sections */
-    section {
-      padding: 40px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
+    section { padding: 44px 0; border-bottom: 1px solid var(--border); }
 
     h2 {
       font-size: 1.45rem;
@@ -136,17 +129,27 @@
       letter-spacing: -0.01em;
     }
 
-    h3 {
-      font-size: 1.05rem;
-      color: var(--accent-secondary);
-      margin-bottom: 8px;
+    h3 { font-size: 1.05rem; color: var(--accent-secondary); margin-bottom: 10px; }
+
+    p + p { margin-top: 14px; }
+
+    .lede { font-size: 1.1rem; color: var(--text); }
+    .bio p:not(.lede) { color: #d1d5db; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
     }
 
-    p + p {
-      margin-top: 14px;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
     }
 
-    /* Video Grid */
+    /* Video */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -160,47 +163,32 @@
       overflow: hidden;
     }
 
-    .video-wrapper {
-      position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
-    }
+    .video-wrapper { position: relative; aspect-ratio: 16 / 9; }
 
     .video-wrapper iframe {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
     }
 
-    .video-caption {
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .video-caption { padding: 12px 14px; font-size: 0.9rem; color: var(--muted); }
 
-    /* Two-column Cards */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-    }
-
-    ul.clean-list {
+    /* Highlights */
+    .milestones {
       list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
     }
+
+    .milestones strong { display: block; margin-bottom: 4px; font-size: 1.05rem; }
+    .milestones .when { display: block; font-size: 0.85rem; color: var(--accent-secondary); margin-bottom: 6px; }
+    .milestones .desc { color: var(--muted); font-size: 0.95rem; }
+
+    ul.clean-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 
     ul.clean-list li {
       background: var(--bg);
@@ -208,59 +196,87 @@
       padding: 5px 11px;
       border-radius: 5px;
       font-size: 0.9rem;
-      color: var(--text);
     }
 
-    /* Quote */
-    blockquote {
-      background: var(--surface);
-      border-left: 3px solid var(--accent);
-      padding: 16px 20px;
-      border-radius: 0 8px 8px 0;
-      font-style: italic;
-      color: #e5e7eb;
+    /* Booking */
+    .booking {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    blockquote footer {
-      margin-top: 8px;
-      font-style: normal;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .booking p { color: var(--muted); }
+    .booking strong { color: var(--text); }
 
-    /* Asset Links */
-    .asset-grid {
+    /* Technical Rider */
+    .rider-intro { color: var(--muted); max-width: 660px; margin-bottom: 24px; }
+    .rider-block { margin-top: 32px; }
+    .rider-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+
+    dl.rider-facts {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
+      grid-template-columns: max-content 1fr;
+      gap: 10px 20px;
     }
 
-    .asset-link {
-      display: block;
-      background: var(--surface);
+    dl.rider-facts dt { font-weight: 700; }
+    dl.rider-facts dd { color: #e5e7eb; }
+
+    .stage-scroll,
+    .table-scroll {
+      overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px;
-      color: var(--text);
-      transition: border-color 0.2s ease, background 0.2s ease;
+      background: var(--surface);
     }
 
-    .asset-link:hover {
-      border-color: var(--accent);
-      background: var(--surface-hover);
-      text-decoration: none;
+    .stage-svg { display: block; width: 100%; min-width: 600px; height: auto; }
+
+    .sp-stage { fill: #14171d; stroke: #3a4150; stroke-width: 1.5; }
+    .sp-box { fill: var(--surface); stroke: #8b93a1; stroke-width: 1; }
+    .sp-dash { stroke-dasharray: 2 2; }
+    .sp-kit { fill: var(--surface-hover); stroke-width: 1.8; }
+    .sp-loud { fill: #1b2f4d; stroke: var(--loud); stroke-width: 1.5; }
+    .sp-lead { stroke-width: 2.2; }
+    .sp-tag { fill: #2f3541; }
+    .sp-tag-loud { fill: #2563eb; }
+    .sp-tagtxt { fill: #ffffff; font: 700 7px Helvetica, Arial, sans-serif; }
+    .sp-label { fill: var(--muted); font: 700 8.5px Helvetica, Arial, sans-serif; }
+    .sp-side { fill: var(--accent-secondary); font: 700 7.5px Helvetica, Arial, sans-serif; }
+    .sp-legend { fill: var(--muted); font: 400 7px Helvetica, Arial, sans-serif; }
+    .sp-t1 { fill: var(--text); font: 700 8px Helvetica, Arial, sans-serif; }
+    .sp-t2 { fill: var(--muted); font: 400 7px Helvetica, Arial, sans-serif; }
+    .sp-t3 { fill: #b9d4ff; font: 700 7px Helvetica, Arial, sans-serif; }
+
+    table.rider-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+    table.rider-table th,
+    table.rider-table td {
+      text-align: left;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
 
-    .asset-title {
-      font-weight: 700;
-      display: block;
-      margin-bottom: 4px;
-    }
+    table.rider-table thead th { background: var(--surface-hover); font-weight: 700; }
 
-    .asset-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    table.rider-table tbody tr:last-child td,
+    table.rider-table tbody tr:last-child th { border-bottom: none; }
+
+    table.rider-table tr.loud-row td,
+    table.rider-table tr.loud-row th { background: var(--loud-bg); }
+
+    table.rider-table tr.optional-row td { color: var(--muted); font-style: italic; }
+
+    table.rider-table tbody th { font-weight: 600; }
+
+    .input-table { min-width: 520px; }
+    .mix-table { min-width: 680px; }
+
+    .lv-p { font-weight: 700; }
+    .lv-l, .lv-n { color: var(--muted); }
 
     /* Footer */
     footer.page-footer {
@@ -269,65 +285,88 @@
       font-size: 0.9rem;
       color: var(--muted);
     }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 560px) {
+      dl.rider-facts { grid-template-columns: 1fr; gap: 2px; }
+      dl.rider-facts dd { margin-bottom: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .cta-row, #watch { display: none !important; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
 
     <!-- HERO -->
-    <header>
-      <div class="badge">Electronic Press Kit &bull; Brooklyn, NY</div>
+    <header class="hero">
+      <div class="badge">Press Kit &bull; Brooklyn, NY</div>
       <h1>Busy's Dead Collective</h1>
       <p class="tagline">
-        Grassroots Brooklyn &amp; NYC collective reimagining the Grateful Dead and Jerry Garcia Band songbook with deep cuts, fringe improv, and jamtronica turns.
+        Grateful Dead and Jerry Garcia Band, played loose and played long: deep cuts, open-ended jams, and the occasional jamtronica detour.
       </p>
+      <p class="hero-note">Sold out Union Pool &amp; The Sultan Room</p>
       <div class="cta-row">
-        <a href="mailto:YOUR_EMAIL@https://example.com" class="btn btn-primary">Book the Band</a>
-        <a href="#watch" class="btn btn-secondary">Watch Live</a>
-        <a href="#assets" class="btn btn-secondary">Press Assets &amp; Rider</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-secondary">Instagram</a>
+        <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry" class="btn btn-primary">Book the Band</a>
+        <a href="#watch" class="btn btn-secondary" data-needs-video>Watch Live</a>
+        <a href="#rider" class="btn btn-secondary">Tech Rider</a>
+        <a href="#" target="_blank" rel="noopener" class="btn btn-secondary" id="ig-link" hidden>Instagram</a>
       </div>
     </header>
 
-    <!-- WATCH & LISTEN -->
-    <section id="watch">
-      <h2>Watch &amp; Listen</h2>
-      <div class="video-grid">
-        <div class="video-card">
-          <div class="video-wrapper">
-            <!-- Replace VIDEO_ID_1 with your actual YouTube video ID -->
-            <iframe src="https://youtube.com" title="Busy's Dead Collective Live Video 1" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="video-caption">Live at The Sultan Room — Brooklyn, NY (Replace with song title &amp; date)</div>
-        </div>
-
-        <div class="video-card">
-          <div class="video-wrapper">
-            <!-- Replace VIDEO_ID_2 with your actual YouTube video ID -->
-            <iframe src="https://youtube.com" title="Busy's Dead Collective Live Video 2" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <div class="video-caption">Live at Union Pool — Brooklyn, NY (Replace with song title &amp; date)</div>
-        </div>
-      </div>
+    <!-- WATCH -->
+    <section id="watch" hidden>
+      <h2>Watch</h2>
+      <div class="video-grid" id="video-grid"></div>
     </section>
 
     <!-- BIO -->
-    <section id="bio">
-      <h2>About the Collective</h2>
-      <p>
-        <strong>Short Bio:</strong> Busy's Dead Collective is a grassroots Brooklyn and NYC tribute collective dedicated to the music of the Grateful Dead and Jerry Garcia Band. Known for multi-set shows, deep cuts, community spirit, and adventurous improvisation—including occasional jamtronica turns and themed nights—the collective brings high-energy live sets to New York's staple rooms and DIY gatherings.
+    <section id="bio" class="bio">
+      <h2>About</h2>
+      <p class="lede">
+        Busy's Dead Collective is a Brooklyn band playing the music of the Grateful Dead and the Jerry Garcia Band, with multi-set nights built for people who came to dance and stay late.
       </p>
       <p>
-        Rooted in Brooklyn's live music scene, the group approaches the Dead and JGB catalog with a blend of reverence, spontaneity, and fringe exploration. Rather than sticking strictly to predictable setlists, the band weaves signature tunes, deep cuts, acoustic/JGB sets, palindrome sets, and special tribute concepts—such as <em>SyD's KyDs</em> honoring Syd Barrett—into dynamic multi-set nights. Beyond the stage, the collective builds community around its shows with Shakedown vendor pop-ups, clothing drives, DJ sets, and collaborative bills across NYC.
+        No two setlists look alike. A night might move from the classics into rarely played deep cuts, an acoustic JGB set, a palindrome set that runs back to where it started, or a themed tribute like <em>SyD's KyDs</em>, an evening of Syd Barrett. The jams go wherever the room takes them, sometimes into electronic territory.
+      </p>
+      <p>
+        The shows are community events too, with Shakedown vendor pop-ups, clothing drives, DJ sets, and shared bills with bands across NYC.
       </p>
     </section>
 
-    <!-- VENUES & PRESS -->
+    <!-- HIGHLIGHTS -->
     <section id="highlights">
-      <h2>Live Highlights &amp; Scene</h2>
-      <div class="grid-2" style="margin-bottom: 20px;">
+      <h2>Highlights</h2>
+      <ul class="milestones">
+        <li class="card">
+          <strong>Sold out Union Pool</strong>
+          <span class="when">Williamsburg, Brooklyn</span>
+          <span class="desc">A packed room for a night of Dead and JGB deep cuts.</span>
+        </li>
+        <li class="card">
+          <strong>Sold out The Sultan Room</strong>
+          <span class="when">Annual Dead Night &bull; Jan 11, 2025</span>
+          <span class="desc">Two sets of Dead and JGB with DJ Eat Records.</span>
+        </li>
+        <li class="card">
+          <strong>Season of What Festival</strong>
+          <span class="when">(Le) Poisson Rouge &bull; June 14, 2026</span>
+          <span class="desc">A Grateful Dead festival co-presented with High Time, with DJ Matt Lilly between sets.</span>
+        </li>
+      </ul>
+
+      <div class="grid-2">
         <div class="card">
-          <h3>Notable NYC &amp; Brooklyn Venues</h3>
+          <h3>Rooms We've Played</h3>
           <ul class="clean-list">
             <li>Brooklyn Bowl</li>
             <li>(Le) Poisson Rouge</li>
@@ -343,20 +382,239 @@
         </div>
 
         <div class="card">
-          <h3>Format &amp; Special Sets</h3>
+          <h3>What We Can Bring</h3>
           <ul class="clean-list">
-            <li>2-Set / Multi-Set Shows</li>
-            <li>Grateful Dead &amp; JGB</li>
-            <li>Jamtronica / Fringe Improv</li>
-            <li>Acoustic &amp; Palindrome Sets</li>
-            <li>SyD's KyDs (Syd Barrett Tribute)</li>
-            <li>Shakedown Pop-Ups &amp; Collabs</li>
+            <li>2-set or multi-set nights</li>
+            <li>Acoustic / JGB sets</li>
+            <li>Palindrome sets</li>
+            <li>SyD's KyDs (Syd Barrett)</li>
+            <li>Shakedown vendor pop-ups</li>
+            <li>DJs between sets</li>
           </ul>
         </div>
       </div>
-
-      <blockquote>
-        "Adventurous live sets that lean into jamtronica alongside strong guitar work... a staple of Brooklyn's grassroots Dead scene."
-        <footer>&mdash; NYC Jam Community &amp; Live Audience Notes (Replace or add promoter quotes here)</footer>
-      </blockquote>
     </section>
+
+    <!-- BOOKING -->
+    <section id="booking">
+      <div class="card booking">
+        <div>
+          <h2 style="margin-bottom: 6px;">Booking</h2>
+          <p><strong>Brian McQuade</strong> &mdash; <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry">busymcquade@gmail.com</a> &mdash; <a href="tel:+19177968123">917-796-8123</a></p>
+        </div>
+        <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry" class="btn btn-primary">Email for Dates</a>
+      </div>
+    </section>
+
+    <!-- TECHNICAL RIDER -->
+    <section id="rider">
+      <h2>Technical Rider</h2>
+      <p class="rider-intro">
+        For sound engineers: lineup, power, stage plot, inputs, and monitor mixes. Questions before load-in go to Brian (contact above).
+      </p>
+
+      <div class="card">
+        <dl class="rider-facts">
+          <dt>Lineup</dt>
+          <dd>Drums, bass, lead guitar + vocal, rhythm guitar + vocal, keys (two keyboards) + vocal. Backup singer on some dates.</dd>
+          <dt>Inputs</dt>
+          <dd>14 (13 without backup singer)</dd>
+          <dt>Monitor mixes</dt>
+          <dd>6 (Mix 6 only with backup singer)</dd>
+          <dt>Power</dt>
+          <dd>AC drops at upstage left (bass), stage left &amp; center (guitars), stage right (keys), upstage center (drums). Pedalboard power for bass, lead guitar, and rhythm guitar.</dd>
+          <dt>Heads up</dt>
+          <dd>The lead guitar amp is loud. Plan monitor and FOH levels around it.</dd>
+        </dl>
+      </div>
+
+      <div class="rider-block">
+        <h3>Stage Plot</h3>
+        <p class="rider-note">Audience at the bottom. Stage left and stage right are from the band's point of view, facing the audience. Blue marks the loud source. On a phone, scroll the plot sideways.</p>
+        <div class="stage-scroll">
+          <svg class="stage-svg" viewBox="0 0 504 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stage-title stage-desc">
+            <title id="stage-title">Busy's Dead Collective stage plot</title>
+            <desc id="stage-desc">Drums upstage center. Bass and bass amp upstage left, on the hi-hat side of the kit. Front line from stage left to stage right: lead guitar, rhythm guitar, backup vocal (when present), keys. Amps sit behind the guitars and keys.</desc>
+
+            <rect class="sp-stage" x="0.75" y="0.75" width="502.5" height="198.5"/>
+            <text class="sp-label" x="252" y="14" text-anchor="middle">▲  UPSTAGE  ▲</text>
+            <text class="sp-side" x="10" y="14">◀ STAGE RIGHT</text>
+            <text class="sp-side" x="494" y="14" text-anchor="end">STAGE LEFT ▶</text>
+            <text class="sp-label" x="252" y="196" text-anchor="middle">▼  DOWNSTAGE (AUDIENCE)  ▼</text>
+            <rect class="sp-box sp-loud" x="10" y="188" width="8" height="8"/>
+            <text class="sp-legend" x="22" y="194.5">= loud source</text>
+
+            <!-- Drums -->
+            <rect class="sp-box sp-kit" x="192" y="28" width="120" height="50"/>
+            <text class="sp-t1" x="252" y="47" text-anchor="middle">DRUM KIT</text>
+            <text class="sp-t2" x="252" y="57" text-anchor="middle">Kick, Snare, Toms, OH</text>
+            <rect class="sp-tag" x="222" y="61" width="60" height="13"/>
+            <text class="sp-tagtxt" x="252" y="70" text-anchor="middle">Mon Mix 5</text>
+
+            <!-- Bass (upstage left) -->
+            <rect class="sp-box" x="320" y="24" width="88" height="46"/>
+            <text class="sp-t1" x="364" y="40" text-anchor="middle">BASS</text>
+            <text class="sp-t2" x="364" y="50" text-anchor="middle">DI (post-pedals)</text>
+            <text class="sp-t2" x="364" y="60" text-anchor="middle">Pedals</text>
+            <rect class="sp-tag" x="320" y="71" width="88" height="13"/>
+            <text class="sp-tagtxt" x="364" y="80" text-anchor="middle">Mon Mix 1</text>
+            <rect class="sp-box sp-dash" x="420" y="24" width="70" height="46"/>
+            <text class="sp-t1" x="455" y="45" text-anchor="middle">[ BASS AMP ]</text>
+            <text class="sp-t2" x="455" y="55" text-anchor="middle">Power Drop</text>
+
+            <!-- Amps row -->
+            <rect class="sp-box sp-dash" x="48" y="87" width="78" height="34"/>
+            <text class="sp-t1" x="87" y="102" text-anchor="middle">[ KEYS AMP ]</text>
+            <text class="sp-t2" x="87" y="112" text-anchor="middle">Power Drop</text>
+            <rect class="sp-box sp-dash" x="268" y="87" width="78" height="34"/>
+            <text class="sp-t1" x="307" y="102" text-anchor="middle">[ RHYTHM AMP ]</text>
+            <text class="sp-t2" x="307" y="112" text-anchor="middle">SM57</text>
+            <rect class="sp-box sp-dash sp-loud" x="378" y="87" width="78" height="34"/>
+            <text class="sp-t1" x="417" y="97" text-anchor="middle">[ LEAD GTR AMP ]</text>
+            <text class="sp-t2" x="417" y="107" text-anchor="middle">LOUD</text>
+            <text class="sp-t2" x="417" y="117" text-anchor="middle">SM57</text>
+
+            <!-- Front line -->
+            <rect class="sp-box" x="43" y="124" width="88" height="46"/>
+            <text class="sp-t1" x="87" y="140" text-anchor="middle">KEYS (x2)</text>
+            <text class="sp-t2" x="87" y="150" text-anchor="middle">+ Vocal Mic</text>
+            <text class="sp-t2" x="87" y="160" text-anchor="middle">2 DI Boxes</text>
+            <rect class="sp-tag" x="43" y="171" width="88" height="13"/>
+            <text class="sp-tagtxt" x="87" y="180" text-anchor="middle">Mon Mix 4</text>
+
+            <rect class="sp-box sp-dash" x="153" y="124" width="88" height="46"/>
+            <text class="sp-t1" x="197" y="140" text-anchor="middle">BACKUP VOCAL</text>
+            <text class="sp-t2" x="197" y="150" text-anchor="middle">(When Present)</text>
+            <text class="sp-t2" x="197" y="160" text-anchor="middle">Vocal Mic</text>
+            <rect class="sp-tag" x="153" y="171" width="88" height="13"/>
+            <text class="sp-tagtxt" x="197" y="180" text-anchor="middle">Mon Mix 6</text>
+
+            <rect class="sp-box" x="263" y="124" width="88" height="46"/>
+            <text class="sp-t1" x="307" y="140" text-anchor="middle">RHYTHM GUITAR</text>
+            <text class="sp-t2" x="307" y="150" text-anchor="middle">+ Vocal Mic</text>
+            <text class="sp-t2" x="307" y="160" text-anchor="middle">Pedals</text>
+            <rect class="sp-tag" x="263" y="171" width="88" height="13"/>
+            <text class="sp-tagtxt" x="307" y="180" text-anchor="middle">Mon Mix 3</text>
+
+            <rect class="sp-box sp-loud sp-lead" x="373" y="124" width="88" height="46"/>
+            <text class="sp-t1" x="417" y="140" text-anchor="middle">LEAD GUITAR</text>
+            <text class="sp-t2" x="417" y="150" text-anchor="middle">+ Vocal Mic / Pedals</text>
+            <text class="sp-t3" x="417" y="160" text-anchor="middle">HIGH STAGE VOLUME</text>
+            <rect class="sp-tag sp-tag-loud" x="373" y="171" width="88" height="13"/>
+            <text class="sp-tagtxt" x="417" y="180" text-anchor="middle">Mon Mix 2</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="rider-block">
+        <h3>Input List</h3>
+        <div class="table-scroll">
+          <table class="rider-table input-table">
+            <caption class="visually-hidden">Input list by channel</caption>
+            <thead>
+              <tr><th scope="col">CH</th><th scope="col">Source</th><th scope="col">Mic / DI</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Kick</td><td>Beta 52</td><td>Short stand</td></tr>
+              <tr><td>2</td><td>Snare</td><td>SM57</td><td>Top</td></tr>
+              <tr><td>3</td><td>Rack Tom</td><td>e604</td><td>Clip-on</td></tr>
+              <tr><td>4</td><td>Floor Tom</td><td>e604</td><td>Clip-on</td></tr>
+              <tr><td>5</td><td>Overhead</td><td>SM81</td><td>Boom stand</td></tr>
+              <tr><td>6</td><td>Bass</td><td>XLR DI out</td><td>Post-pedals; upstage left by hi-hat</td></tr>
+              <tr class="loud-row"><td>7</td><td>Lead Guitar Amp</td><td>SM57</td><td>Stage left; loud amp</td></tr>
+              <tr><td>8</td><td>Rhythm Guitar Amp</td><td>SM57</td><td>Center</td></tr>
+              <tr><td>9</td><td>Keys 1 (upper)</td><td>Active DI</td><td>Stage right</td></tr>
+              <tr><td>10</td><td>Keys 2 (lower)</td><td>Active DI</td><td>Stage right</td></tr>
+              <tr><td>11</td><td>Vocal &ndash; Lead Guitar</td><td>SM58</td><td>Stage left, boom</td></tr>
+              <tr><td>12</td><td>Vocal &ndash; Rhythm Guitar</td><td>SM58</td><td>Center, boom</td></tr>
+              <tr><td>13</td><td>Vocal &ndash; Keys</td><td>SM58</td><td>Stage right, boom</td></tr>
+              <tr class="optional-row"><td>14</td><td>Backup Vocal</td><td>SM58</td><td>Between rhythm guitar and keys; only when present</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rider-block">
+        <h3>Monitor Mixes</h3>
+        <p class="rider-note"><strong>Primary</strong> = main focus &bull; Medium = clearly present &bull; Low = just audible &bull; &mdash; = none &bull; K/S = kick and snare only. Starting points; we'll fine-tune at soundcheck.</p>
+        <div class="table-scroll">
+          <table class="rider-table mix-table">
+            <caption class="visually-hidden">Monitor mix contents by player</caption>
+            <thead>
+              <tr><th scope="col">Mix</th><th scope="col">Player</th><th scope="col">Drums</th><th scope="col">Bass</th><th scope="col">Lead Gtr</th><th scope="col">Rhythm Gtr</th><th scope="col">Keys</th><th scope="col">Vocals</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><th scope="row">Bass</th><td class="lv-p">Primary (K/S)</td><td class="lv-n">&mdash;</td><td>Medium</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td></tr>
+              <tr class="loud-row"><td>2</td><th scope="row">Lead Guitar</th><td>Medium (Kick)</td><td>Medium</td><td class="lv-p">Primary</td><td class="lv-l">Low</td><td>Medium</td><td class="lv-p">Primary</td></tr>
+              <tr><td>3</td><th scope="row">Rhythm Guitar</th><td class="lv-n">&mdash;</td><td class="lv-n">&mdash;</td><td class="lv-n">&mdash;</td><td class="lv-p">Primary</td><td>Medium</td><td>Own Primary, others Medium</td></tr>
+              <tr><td>4</td><th scope="row">Keys</th><td class="lv-n">&mdash;</td><td class="lv-n">&mdash;</td><td>Medium</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td></tr>
+              <tr><td>5</td><th scope="row">Drums</th><td class="lv-n">&mdash;</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td></tr>
+              <tr class="optional-row"><td>6</td><th scope="row">Backup Vocal</th><td class="lv-n">&mdash;</td><td class="lv-p">Primary</td><td class="lv-n">&mdash;</td><td>Medium</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p style="margin-top: 28px;">
+        <!-- Upload the PDF next to this page with exactly this file name, or this link will 404 -->
+        <a class="btn btn-secondary" href="Busys_Dead_Collective_Technical_Rider_2026.pdf" download>Download PDF Rider</a>
+      </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+      <p>&copy; 2026 Busy's Dead Collective &bull; Brooklyn, NY &bull; <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry">busymcquade@gmail.com</a></p>
+    </footer>
+
+  </div>
+
+  <script>
+    /* ===== EDIT HERE =====
+       Paste YouTube IDs (the part after "v=" in the URL) and your Instagram URL.
+       Anything left blank stays hidden, so the page never shows a broken embed or dead link. */
+    const EPK = {
+      instagram: "",            // e.g. "https://instagram.com/yourhandle"
+      videos: [
+        { id: "", caption: "Live at The Sultan Room, Brooklyn" },
+        { id: "", caption: "Live at Union Pool, Brooklyn" }
+      ]
+    };
+    /* ===================== */
+
+    (function () {
+      const vids = EPK.videos.filter(v => v.id && v.id.trim());
+      if (vids.length) {
+        const grid = document.getElementById("video-grid");
+        vids.forEach(v => {
+          const card = document.createElement("div");
+          card.className = "video-card";
+          const wrap = document.createElement("div");
+          wrap.className = "video-wrapper";
+          const f = document.createElement("iframe");
+          f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id.trim());
+          f.title = "Busy's Dead Collective — " + v.caption;
+          f.allow = "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          f.referrerPolicy = "strict-origin-when-cross-origin";
+          f.allowFullscreen = true;
+          f.loading = "lazy";
+          wrap.appendChild(f);
+          const cap = document.createElement("div");
+          cap.className = "video-caption";
+          cap.textContent = v.caption;
+          card.append(wrap, cap);
+          grid.appendChild(card);
+        });
+        document.getElementById("watch").hidden = false;
+      } else {
+        document.querySelectorAll("[data-needs-video]").forEach(el => el.hidden = true);
+      }
+
+      if (EPK.instagram && EPK.instagram.trim()) {
+        const ig = document.getElementById("ig-link");
+        ig.href = EPK.instagram.trim();
+        ig.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>
