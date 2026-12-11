@@ -396,10 +396,7 @@
   </header>
 
   <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Scarlet Begonias</span><span>Here Comes Sunshine</span><span>Cold Rain and Snow</span><span>Throwing Stones</span><span>The Other One</span><span>Mr. Charlie</span><span>Brother Esau</span><span>Ruben and Cherise</span><span>Dear Prudence</span><span>Good Lovin'</span><span>Ripple</span>
-      <span>Scarlet Begonias</span><span>Here Comes Sunshine</span><span>Cold Rain and Snow</span><span>Throwing Stones</span><span>The Other One</span><span>Mr. Charlie</span><span>Brother Esau</span><span>Ruben and Cherise</span><span>Dear Prudence</span><span>Good Lovin'</span><span>Ripple</span>
-    </div>
+    <div class="marquee-track" id="marquee-track"></div>
   </div>
 
   <main class="wrap">
@@ -444,6 +441,10 @@
     /* Videos, shows and the Instagram link are set in assets/shows.js */
     (function () {
       document.querySelectorAll("[data-ig]").forEach(el => el.href = INSTAGRAM);
+
+      /* Scrolling banner: venues we play (list lives in assets/shows.js) */
+      const names = BDC.venues().map(v => "<span>" + BDC.esc(v) + "</span>").join("");
+      document.getElementById("marquee-track").innerHTML = names + names;
       const upcoming = BDC.upcoming();
       document.getElementById("upcoming").innerHTML = BDC.render(upcoming, false);
       document.getElementById("no-shows").hidden = upcoming.length > 0;
