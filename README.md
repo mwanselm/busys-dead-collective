@@ -1,0 +1,172 @@
+# Busy's Dead Collective website
+
+Static site for Busy's Dead Collective, a Brooklyn Grateful Dead and Jerry Garcia Band collective. It's hosted on GitHub Pages from the repo `mwanselm/busys-dead-collective` (branch `main`, root folder). There's no build step: every file in the repo is served as-is.
+
+This README is the handoff document. It's written so that a person or an AI assistant with no prior context can maintain the site.
+
+---
+
+## Two pages, two audiences
+
+| Page | Audience | Purpose |
+|---|---|---|
+| `index.html` | **Fans** | Short and fun. Upcoming shows are visible without scrolling, plus Follow on Instagram, the "Vibe" cards, and videos once added. **No booking or press content**, apart from one small footer link to the press kit. |
+| `epk.html` | **Promoters, venues, sound engineers** | Electronic press kit: bio, highlights, rooms played, upcoming and recent shows, booking contact, logos and brand colors, full technical rider (stage plot, input list, monitor mixes), and the PDF rider download. |
+
+Keep that split. Booking buttons, sold-out credentials, and tech info belong on `epk.html`, not the landing page.
+
+---
+
+## File structure
+
+```
+/
+├── index.html                 Landing page (fans)
+├── epk.html                   Press kit (promoters)
+├── Busys_Dead_Collective_Technical_Rider_2026.pdf   Rider PDF; the press kit links to this exact name at root level
+├── README.md                  This file
+├── assets/
+│   ├── shows.js               ← ALL SITE SETTINGS: shows, videos, Instagram link, ad reels. Shared by both pages.
+│   ├── wordmark.webp          Hand-drawn wordmark (used at the top of epk.html)
+│   ├── logo-full.webp         Full logo, used in the Logos section
+│   ├── crystal-ball.webp      Crystal ball illustration (cards, footer, about)
+│   ├── favicon.png            Browser tab and nav icon
+│   └── og-image.jpg           Link-preview image (1200×630)
+├── logos/                     Full-res transparent PNGs promoters download from the press kit
+│   ├── BDC-logo-full.png      Full logo (1170×1662)
+│   ├── BDC-wordmark.png       Text-only wordmark, exported from BDC_logo_just_text_-Color.psd (1121×590)
+│   └── BDC-icon-512.png       Crystal ball only (512×512)
+└── source/
+    └── rider.html             Source for the rider PDF (see "Regenerating the rider PDF")
+```
+
+---
+
+## Common updates
+
+### Add or change a show
+Edit **`assets/shows.js`**, and only that file. One line per show:
+
+```js
+{ date: "2027-02-14", venue: "Venue Name", city: "Neighborhood", note: "Doors 7 PM • 2 sets", tickets: "https://...", status: "" },
+```
+
+- `date`: `YYYY-MM-DD`. Shows sort themselves.
+- `tickets`: optional link. When it's filled in, upcoming shows get a pink **Tickets** button.
+- `status`: `"sold out"`, `"free"`, or `""`. Sold out shows a tag everywhere. Free shows a gold **Free Show** tag on upcoming dates only.
+- **Automatic behavior:** a show counts as upcoming through its own date and becomes "recent" the next day.
+  - `index.html` shows upcoming dates only. When there are none, it shows "New dates coming soon!" with the Instagram link.
+  - `epk.html` shows "On the Calendar" (upcoming) and "Recent Shows" (last 8).
+
+### Add YouTube videos
+In **`assets/shows.js`**, section 2 `VIDEOS`, fill in `id` with the part after `v=` in a YouTube URL (`https://www.youtube.com/watch?v=THIS_PART`). The video appears on **both** pages. The Watch sections and the Watch nav link stay hidden until at least one `id` is set.
+
+### Change the Instagram link
+In **`assets/shows.js`**, section 3 `INSTAGRAM`. Every Instagram link and button on both pages uses it. If the handle itself changes, also search both HTML files for the visible text `@busysdeadcollective`.
+
+### Change the example ad reels (press kit)
+In **`assets/shows.js`**, section 4 `AD_REELS`, list full Instagram reel links with a short caption. They're embedded in the press kit's **"We Promote Our Shows"** section using Instagram's official embed. Reels must be public to display. If Instagram's embed doesn't load, each one falls back to a "Watch on Instagram" link. Remove every entry and the section hides itself.
+
+---
+
+## Instructions for AI assistants (Claude Sonnet, Opus, or any other)
+
+Follow these rules when you help update this site.
+
+1. **Read this whole README first.** Then read the specific file you're about to change.
+2. **Routine updates touch only `assets/shows.js`:** shows, ticket links, sold-out/free status, videos, the Instagram link, ad reels. Don't edit `index.html` or `epk.html` for these.
+3. **When editing `assets/shows.js`, keep it valid JavaScript:**
+   - each entry is `{ ... },` with double quotes
+   - dates are `"YYYY-MM-DD"`
+   - don't remove the `const SHOWS = [` / `];` lines or anything below "Shared helpers"
+   - don't move past shows by hand; the date logic does that
+4. **Don't rename or move files.** The pages link to exact paths, and so does the PDF name at the repo root. GitHub Pages is case-sensitive.
+5. **Don't invent facts:** no venues, dates, quotes, press, follower counts or set times the band hasn't given you. If a detail is unknown, leave it blank or ask. See "Facts and decisions to preserve" below.
+6. **Keep the audiences separate.** Fan content goes on `index.html`. Booking, credentials and tech content go on `epk.html`.
+7. **Keep the rider in sync.** If you change the stage plot, input list or monitor mixes in `epk.html`:
+   - make the same change in `source/rider.html`
+   - regenerate the PDF (see below)
+   - follow the stage plot convention exactly
+8. **After any change**, open the page in a browser (or ask the person to) and confirm:
+   - the shows and any videos appear
+   - nothing shows a broken image
+   - the browser console has no errors
+9. **Deliver complete files**, and say exactly where each one goes in the repo. The person uploads files to GitHub through the web interface by hand, so name every changed file and its folder.
+
+---
+
+## Brand
+
+| Name | Hex | Use |
+|---|---|---|
+| Dead Purple | `#6043BC` | Logo purple, gradients |
+| Tie-Dye Pink | `#F87784` | Primary accent: buttons, links |
+| Rose Red | `#F71802` | Rose in the logo (accent only) |
+| Crystal Gold | `#BFB945` | Crystal ball base; show notes, "free" tags |
+| Purple tint | `#A491F2` | Light purple for text on the dark background |
+| Background | `#0f1115` | Dark page background |
+
+- **Logo gradient:** `#6043BC → #F87784`, top to bottom.
+- **Display font:** [Bowlby One](https://fonts.google.com/specimen/Bowlby+One) from Google Fonts. Used for the band name, headlines and the scrolling banner on the landing page.
+- **Band name on the landing page:** live text in Bowlby One with a purple-to-pink gradient, not the logo image. The band chose this because it's better for the web: sharp, fast, and readable by search engines.
+- **Hand-drawn logos:** used on the press kit and offered as downloads.
+- **Body font:** the system sans-serif stack.
+
+---
+
+## Facts and decisions to preserve
+
+- **Band:** Busy's Dead Collective, a Brooklyn, NY tribute to the Grateful Dead and Jerry Garcia Band. Five-piece, with an occasional backup singer.
+- **Booking / day-of-show contact:** Brian McQuade, busymcquade@gmail.com, 917-796-8123.
+- **Instagram:** https://www.instagram.com/busysdeadcollective/
+- **Do not list Brooklyn Bowl** as a venue played. That was a side project, not this band.
+- **Do not mention "SyD's KyDs."** That's a separate band.
+- **Promotion:** the band runs paid Meta ads built from edits of its own live footage and audio from previous shows. That's a selling point for promoters, and it lives in the press kit's "We Promote Our Shows" section.
+- **Verified credentials:** sold out Union Pool and The Sultan Room. Annual Dead Night at The Sultan Room (Jan 11, 2025, with DJ Eat Records). Season of What festival at (Le) Poisson Rouge (June 14, 2026, co-presented with High Time, DJ Matt Lilly).
+- **No invented quotes or testimonials.** An earlier draft had a made-up "community" quote and it was deliberately removed. Add press quotes only if they're real and attributed.
+- **Scrolling banner songs** on the landing page come from a real setlist (Bowery Palace, 11/28/2026).
+- **Unconfirmed show details:**
+  - Alphaville is listed as Bushwick, Brooklyn and wasn't checked.
+  - The Jan 2, 2027 Alphaville after-party set time is TBA ("Late night").
+
+### Stage plot convention (important)
+The stage plot is drawn with the **audience at the bottom**. Stage left and stage right are always **from the band's point of view facing the audience**, so **stage right is on the LEFT of the drawing**.
+
+| Position | Who |
+|---|---|
+| Stage left (right side of the drawing) | Lead guitar (LOUD amp) |
+| Center | Rhythm guitar |
+| Between rhythm guitar and keys | Backup vocal (when present) |
+| Stage right | Keys (two keyboards, two DIs) |
+| Upstage center | Drums |
+| Upstage left | Bass, by the hi-hat |
+
+An older version of the rider had the drawing mirrored. It was corrected in both the web rider and the PDF, so keep them in sync.
+
+---
+
+## Regenerating the rider PDF
+`source/rider.html` is a print-styled copy of the rider: white background, one US Letter page. If the rider in `epk.html` changes, update `source/rider.html` to match, then print it to PDF:
+
+- **By hand:** open `source/rider.html` in Chrome → Print → Save as PDF → Letter, margins Default, Background graphics on.
+- **With Playwright:**
+  ```python
+  page.goto("file:///…/source/rider.html")
+  page.pdf(path="Busys_Dead_Collective_Technical_Rider_2026.pdf", format="Letter", print_background=True, prefer_css_page_size=True)
+  ```
+
+Save the result at the repo root under the exact same file name.
+
+---
+
+## Before / after going live
+
+- [ ] Change `og:image` in both pages from `assets/og-image.jpg` to the full URL. Replace `USERNAME` and `REPO`, for example: `https://mwanselm.github.io/busys-dead-collective/assets/og-image.jpg`. Text and social previews need the absolute URL.
+- [ ] Add YouTube video IDs when you have them.
+- [ ] Add real band photos (none yet). The best candidates from Instagram are:
+  - the (Le) Poisson Rouge stage shot (6/14/2026)
+  - the Bowery Palace group photo (12/1/2026)
+  - the brick-wall live shot (8/1/2026)
+
+  Use originals, not Instagram downloads.
+- [ ] Optionally delete leftover files from the repo's `assets/` folder that the site doesn't use: `BDC-icon-512.png`, `BDC-logo-full.png`, `BDC-wordmark.png`, `hero.png`.

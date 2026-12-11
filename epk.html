@@ -333,6 +333,43 @@
       .recent .show-action:empty { display: none; }
     }
 
+    /* Promotion */
+    .promo-lede { color: #d1d5db; max-width: 680px; }
+    .promo-points {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+    .promo-points li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .promo-points strong { display: block; color: var(--text); }
+    .reel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 340px));
+      gap: 20px;
+      justify-content: start;
+    }
+    .reel-card figcaption { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
+    .reel-card .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
+    .reel-fallback {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 28px 16px;
+      text-align: center;
+      font-weight: 600;
+    }
+
     /* Booking */
     .booking {
       display: flex;
@@ -442,7 +479,7 @@
 <body>
   <nav class="epk-nav" aria-label="Press kit">
     <a class="home" href="index.html"><img src="assets/favicon.png" alt="" width="28" height="28" />&larr; Main site</a>
-    <div class="jump"><a href="#bio">About</a><a href="#highlights">Highlights</a><a href="#brand">Logos</a><a href="#rider">Rider</a></div>
+    <div class="jump"><a href="#bio">About</a><a href="#highlights">Highlights</a><a href="#promotion">Promotion</a><a href="#brand">Logos</a><a href="#rider">Rider</a></div>
   </nav>
   <div class="container">
 
@@ -548,6 +585,19 @@
     </section>
 
     <!-- BOOKING -->
+    <section id="promotion" hidden>
+      <h2>We Promote Our Shows</h2>
+      <p class="promo-lede">
+        We don't just show up and play. Ahead of our shows we run paid Meta ads on Instagram and Facebook, built from exciting edits of our own live footage and audio from previous shows. Your room gets promotion from us on top of whatever you're already doing.
+      </p>
+      <ul class="promo-points">
+        <li><strong>Paid Meta ads</strong>Instagram and Facebook campaigns we fund ourselves.</li>
+        <li><strong>Real live footage</strong>Edits cut from our own shows, so people see exactly what they're coming to.</li>
+        <li><strong>Real live audio</strong>Sound from previous shows, not stock music.</li>
+      </ul>
+      <div class="reel-grid" id="reel-grid"></div>
+    </section>
+
     <section id="booking">
       <div class="card booking" style="border-color: rgba(248, 119, 132, 0.45);">
         <div>
@@ -765,17 +815,28 @@
     })();
   </script>
   <script>
-    /* ===== EDIT HERE =====
-       Paste YouTube IDs (the part after "v=" in the URL) and your Instagram URL.
-       Anything left blank stays hidden, so the page never shows a broken embed or dead link. */
-    const EPK = {
-      instagram: "https://www.instagram.com/busysdeadcollective/",
-      videos: [
-        { id: "", caption: "Live at The Sultan Room, Brooklyn" },
-        { id: "", caption: "Live at Union Pool, Brooklyn" }
-      ]
-    };
-    /* ===================== */
+    /* Videos and the Instagram link are set in assets/shows.js */
+    const EPK = { instagram: INSTAGRAM, videos: VIDEOS };
+
+    (function () {
+      const reels = (typeof AD_REELS !== "undefined" ? AD_REELS : []).filter(r => r.url && r.url.trim());
+      if (!reels.length) return;
+      const grid = document.getElementById("reel-grid");
+      grid.innerHTML = reels.map(r => {
+        const url = BDC.esc(r.url.trim());
+        return '<figure class="reel-card">' +
+          '<blockquote class="instagram-media" data-instgrm-permalink="' + url + '" data-instgrm-version="14">' +
+          '<a class="reel-fallback" href="' + url + '" target="_blank" rel="noopener">&#9654; Watch on Instagram</a>' +
+          '</blockquote>' +
+          (r.caption ? '<figcaption>' + BDC.esc(r.caption) + '</figcaption>' : '') +
+          '</figure>';
+      }).join("");
+      document.getElementById("promotion").hidden = false;
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.instagram.com/embed.js";
+      document.body.appendChild(s);
+    })();
 
     (function () {
       const vids = EPK.videos.filter(v => v.id && v.id.trim());
