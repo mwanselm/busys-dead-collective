@@ -309,6 +309,30 @@
       font-size: 0.9rem;
     }
 
+    /* Recent shows */
+    .recent { margin-top: 24px; }
+    .recent .shows { list-style: none; border-top: 1px solid var(--border); }
+    .recent .show {
+      display: grid;
+      grid-template-columns: 70px 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .recent .date { text-align: center; border: 2px solid var(--accent-secondary); border-radius: 10px; padding: 4px 0 5px; line-height: 1.1; }
+    .recent .date .dow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-secondary); }
+    .recent .date .md { font-weight: 800; font-size: 0.92rem; white-space: nowrap; }
+    .recent .date .yr { font-size: 0.7rem; color: var(--muted); }
+    .recent .show-info strong { display: block; }
+    .recent .show-info .where { color: var(--muted); font-size: 0.9rem; }
+    .recent .show-info .note { font-size: 0.84rem; color: var(--brand-gold); }
+    .recent .tag { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); white-space: nowrap; }
+    @media (max-width: 480px) {
+      .recent .show { grid-template-columns: 62px 1fr; gap: 12px; }
+      .recent .show-action:empty { display: none; }
+    }
+
     /* Booking */
     .booking {
       display: flex;
@@ -488,7 +512,6 @@
         <div class="card">
           <h3>Rooms We've Played</h3>
           <ul class="clean-list">
-            <li>Brooklyn Bowl</li>
             <li>(Le) Poisson Rouge</li>
             <li>The Sultan Room</li>
             <li>Union Pool</li>
@@ -504,13 +527,23 @@
         <div class="card">
           <h3>What We Can Bring</h3>
           <ul class="clean-list">
-            <li>2-set or multi-set nights</li>
+            <li>Single set to multi-set nights</li>
             <li>Acoustic / JGB sets</li>
             <li>Palindrome sets</li>
             <li>Shakedown vendor pop-ups</li>
             <li>DJs between sets</li>
           </ul>
         </div>
+      </div>
+
+      <div class="recent" id="upcoming-wrap" hidden>
+        <h3>On the Calendar</h3>
+        <ul class="shows" id="upcoming"></ul>
+      </div>
+
+      <div class="recent" id="recent-wrap" hidden>
+        <h3>Recent Shows</h3>
+        <ul class="shows" id="recent"></ul>
       </div>
     </section>
 
@@ -520,6 +553,7 @@
         <div>
           <h2 style="margin-bottom: 6px;">Booking</h2>
           <p><strong>Brian McQuade</strong> &mdash; <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry">busymcquade@gmail.com</a> &mdash; <a href="tel:+19177968123">917-796-8123</a></p>
+          <p style="margin-top: 6px;">Send the date, room, and how much time you have. We can do a full multi-set night, a single set, or an acoustic set.</p>
         </div>
         <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry" class="btn btn-primary">Email for Dates</a>
       </div>
@@ -714,6 +748,22 @@
 
   </div>
 
+  <!-- Shows live in assets/shows.js (shared with the main page) -->
+  <script src="assets/shows.js"></script>
+  <script>
+    (function () {
+      const up = BDC.upcoming();
+      if (up.length) {
+        document.getElementById("upcoming").innerHTML = BDC.render(up, true);
+        document.getElementById("upcoming-wrap").hidden = false;
+      }
+      const past = BDC.past(8);
+      if (past.length) {
+        document.getElementById("recent").innerHTML = BDC.render(past, true);
+        document.getElementById("recent-wrap").hidden = false;
+      }
+    })();
+  </script>
   <script>
     /* ===== EDIT HERE =====
        Paste YouTube IDs (the part after "v=" in the URL) and your Instagram URL.

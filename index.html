@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0f1115" />
   <title>Busy's Dead Collective | Brooklyn Grateful Dead &amp; JGB</title>
-  <meta name="description" content="Busy's Dead Collective: Brooklyn's Grateful Dead and Jerry Garcia Band collective. Upcoming shows, live video, and booking." />
+  <meta name="description" content="Busy's Dead Collective: Brooklyn's Grateful Dead and Jerry Garcia Band collective. Multi-set nights, deep cuts, long jams. See upcoming shows." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Busy's Dead Collective" />
   <meta property="og:description" content="Brooklyn's Grateful Dead and JGB collective. See upcoming shows." />
@@ -37,7 +37,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -45,6 +45,7 @@
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      overflow-x: clip;
     }
 
     a { color: var(--brand-pink); text-decoration: none; }
@@ -120,8 +121,23 @@
       align-items: center;
     }
 
-    .hero h1 { margin: 0; }
-    .wordmark { display: block; width: 100%; max-width: 400px; height: auto; }
+    .band-name {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5vw, 3.5rem);
+      white-space: nowrap;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #7B5CE6 0%, var(--brand-purple-light) 35%, var(--brand-pink) 75%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(96, 67, 188, 0.45));
+    }
+
+    .band-name span { display: block; }
 
     .hero .shout {
       font-family: var(--display);
@@ -177,7 +193,7 @@
       .hero { padding: 24px 0 36px; }
       .hero-grid { grid-template-columns: 1fr; gap: 24px; }
       .hero-brand { text-align: center; }
-      .wordmark { max-width: 300px; margin: 0 auto; }
+      .band-name { font-size: clamp(2.4rem, 11vw, 3.4rem); }
       .hero .shout { margin-top: 12px; }
       .hero .sub { display: none; }
       .hero .cta-row { justify-content: center; }
@@ -221,7 +237,7 @@
 
     .show {
       display: grid;
-      grid-template-columns: 64px 1fr auto;
+      grid-template-columns: 70px 1fr auto;
       align-items: center;
       gap: 16px;
       padding: 14px 0;
@@ -241,7 +257,7 @@
     }
 
     .date .dow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--brand-purple-light); text-transform: uppercase; }
-    .date .md { font-family: var(--display); font-size: 1.05rem; }
+    .date .md { font-family: var(--display); font-size: 0.92rem; white-space: nowrap; }
     .date .yr { font-size: 0.72rem; color: var(--muted); }
 
     .show-info strong { display: block; font-size: 1.05rem; line-height: 1.3; }
@@ -286,10 +302,9 @@
 
     .empty strong { display: block; color: var(--text); font-size: 1.15rem; margin-bottom: 4px; }
 
-    .past-list .show { opacity: 0.75; }
 
     @media (max-width: 480px) {
-      .show { grid-template-columns: 58px 1fr; gap: 12px; }
+      .show { grid-template-columns: 66px 1fr; gap: 12px; }
       .show-action { grid-column: 2; text-align: left; }
       .show-action:empty { display: none; }
     }
@@ -301,28 +316,26 @@
     .video-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .video-card p { padding: 10px 14px; color: var(--muted); font-size: 0.9rem; }
 
-    /* Promoter card */
-    .promo {
+    /* The Vibe */
+    .vibe {
+      list-style: none;
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 24px;
-      align-items: center;
-      background:
-        radial-gradient(closest-side at 90% 50%, rgba(248, 119, 132, 0.18), transparent),
-        var(--surface);
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .vibe li {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px;
+      border-top: 3px solid var(--brand-purple-light);
+      border-radius: 12px;
+      padding: 20px;
     }
 
-    .promo h2 { font-family: var(--display); font-size: 1.6rem; text-transform: uppercase; line-height: 1.1; margin-bottom: 8px; }
-    .promo p { color: var(--muted); max-width: 560px; }
-    .promo .cta-row { justify-content: flex-end; }
-
-    @media (max-width: 680px) {
-      .promo { grid-template-columns: 1fr; }
-      .promo .cta-row { justify-content: flex-start; }
-    }
+    .vibe li:nth-child(2) { border-top-color: var(--brand-pink); }
+    .vibe li:nth-child(3) { border-top-color: var(--brand-gold); }
+    .vibe strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.15rem; text-transform: uppercase; margin-bottom: 6px; }
+    .vibe span { color: var(--muted); }
 
     /* Footer */
     footer {
@@ -333,6 +346,7 @@
     }
 
     footer img { width: 64px; height: 64px; margin-bottom: 10px; }
+    footer .pro { margin-top: 14px; font-size: 0.82rem; }
     footer .links { display: flex; justify-content: center; gap: 20px; margin-bottom: 10px; font-weight: 600; }
 
     [hidden] { display: none !important; }
@@ -352,9 +366,9 @@
       <a class="nav-brand" href="#top"><img src="assets/favicon.png" alt="" width="34" height="34" /><span>Busy's Dead Collective</span></a>
       <ul class="nav-links">
         <li><a href="#shows">Shows</a></li>
-        <li class="hide-sm" data-needs-video><a href="#watch">Watch</a></li>
-        <li><a href="epk.html">Press Kit</a></li>
-        <li><a class="pill" href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry">Book Us</a></li>
+        <li data-needs-video><a href="#watch">Watch</a></li>
+        <li class="hide-sm"><a href="#vibe">The Vibe</a></li>
+        <li><a class="pill" href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Follow</a></li>
       </ul>
     </div>
   </nav>
@@ -362,12 +376,11 @@
   <header class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-brand">
-        <h1><img class="wordmark" src="assets/wordmark.webp" alt="Busy's Dead Collective" width="900" height="474" /></h1>
+        <h1 class="band-name">Busy's Dead <span>Collective</span></h1>
         <p class="shout">The Dead &amp; JGB, <em>played loose</em> &amp; <em>played long!</em></p>
-        <p class="sub">Brooklyn's multi-set, deep-cut, dance-till-close Grateful Dead collective. Sold out Union Pool &amp; The Sultan Room.</p>
+        <p class="sub">Multi-set nights of Dead and Jerry deep cuts in Brooklyn and around NYC. Bring your dancing shoes.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry">Book Us</a>
-          <a class="btn btn-ghost" href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn btn-primary" href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Follow @busysdeadcollective</a>
         </div>
       </div>
 
@@ -382,36 +395,36 @@
     </div>
   </header>
 
-  <div class="marquee" aria-label="Sold out Union Pool and The Sultan Room. Played Brooklyn Bowl, (Le) Poisson Rouge, Bowery Palace, Ponyboy, Skinny Dennis.">
-    <div class="marquee-track" aria-hidden="true">
-      <span>Sold out Union Pool</span><span>Sold out The Sultan Room</span><span>Brooklyn Bowl</span><span>(Le) Poisson Rouge</span><span>Bowery Palace</span><span>Ponyboy</span><span>Skinny Dennis</span>
-      <span>Sold out Union Pool</span><span>Sold out The Sultan Room</span><span>Brooklyn Bowl</span><span>(Le) Poisson Rouge</span><span>Bowery Palace</span><span>Ponyboy</span><span>Skinny Dennis</span>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Scarlet Begonias</span><span>Here Comes Sunshine</span><span>Cold Rain and Snow</span><span>Throwing Stones</span><span>The Other One</span><span>Mr. Charlie</span><span>Brother Esau</span><span>Ruben and Cherise</span><span>Dear Prudence</span><span>Good Lovin'</span><span>Ripple</span>
+      <span>Scarlet Begonias</span><span>Here Comes Sunshine</span><span>Cold Rain and Snow</span><span>Throwing Stones</span><span>The Other One</span><span>Mr. Charlie</span><span>Brother Esau</span><span>Ruben and Cherise</span><span>Dear Prudence</span><span>Good Lovin'</span><span>Ripple</span>
     </div>
   </div>
 
   <main class="wrap">
-
-    <section class="block past-list" id="past-wrap" hidden>
-      <h2 class="section-title">Recent Shows</h2>
-      <ul class="shows" id="past"></ul>
-    </section>
 
     <section class="block" id="watch" hidden>
       <h2 class="section-title">Watch</h2>
       <div class="video-grid" id="video-grid"></div>
     </section>
 
-    <section class="block">
-      <div class="promo">
-        <div>
-          <h2>Venues &amp; Promoters</h2>
-          <p>Stage plot, input list, monitor mixes, logos, and everything else you need is in the press kit.</p>
-        </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="epk.html">Press Kit</a>
-          <a class="btn btn-ghost" href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry">Email Brian</a>
-        </div>
-      </div>
+    <section class="block" id="vibe">
+      <h2 class="section-title">The Vibe</h2>
+      <ul class="vibe">
+        <li>
+          <strong>Long jams</strong>
+          <span>Sets that stretch out and take their time. Come early, stay late.</span>
+        </li>
+        <li>
+          <strong>No two setlists alike</strong>
+          <span>The classics, the deep cuts, JGB, acoustic and palindrome sets. The jams go wherever the room takes them.</span>
+        </li>
+        <li>
+          <strong>Shakedown on site</strong>
+          <span>Vendor pop-ups, DJs between sets, and a whole lot of tie-dye.</span>
+        </li>
+      </ul>
     </section>
 
   </main>
@@ -420,81 +433,30 @@
     <img src="assets/crystal-ball.webp" alt="" width="64" height="64" />
     <div class="links">
       <a href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Instagram</a>
-      <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry">Booking</a>
-      <a href="epk.html">Press Kit</a>
     </div>
     <p>&copy; 2026 Busy's Dead Collective &bull; Brooklyn, NY</p>
+    <p class="pro">Venues &amp; promoters: <a href="epk.html">press kit &amp; booking</a></p>
   </footer>
 
+  <!-- Shows live in assets/shows.js (shared with the press kit) -->
+  <script src="assets/shows.js"></script>
   <script>
-    /* ===================== EDIT SHOWS HERE =====================
-       One line per show. Shows move to "Recent shows" by themselves the day after they happen.
-         date:    "YYYY-MM-DD"
-         venue:   venue name
-         city:    neighborhood or city
-         note:    optional, e.g. "Doors 7 PM • 2 sets • w/ DJ Eat Records"
-         tickets: optional ticket link; leave "" and no button shows
-         status:  optional: "sold out", "free", or ""
-       Example:
-         { date: "2027-02-14", venue: "Brooklyn Bowl", city: "Williamsburg, Brooklyn", note: "Doors 7 PM", tickets: "https://...", status: "" },
-    ============================================================= */
-    const SHOWS = [
-      { date: "2027-01-02", venue: "Alphaville", city: "Bushwick, Brooklyn", note: "Phish 100th show after-party • Late night", tickets: "", status: "" },
-      { date: "2026-12-30", venue: "Chelsea Bell", city: "316 8th Ave, Manhattan", note: "Phish pre-party • 3–6 PM", tickets: "", status: "" },
-      { date: "2026-11-28", venue: "Bowery Palace", city: "327 Bowery, Manhattan", note: "7 PM", tickets: "", status: "" },
-      { date: "2026-10-17", venue: "The Sultan Room Rooftop", city: "Bushwick, Brooklyn", note: "2 sets • w/ DJ Eat Records", tickets: "", status: "" },
-      { date: "2026-08-27", venue: "The Cobra Club", city: "Bushwick, Brooklyn", note: "8 PM", tickets: "", status: "free" },
-      { date: "2026-07-24", venue: "Chelsea Bell", city: "316 8th Ave, Manhattan", note: "Phish pre-party", tickets: "", status: "free" },
-      { date: "2026-06-14", venue: "(Le) Poisson Rouge", city: "Greenwich Village", note: "Season of What festival w/ High Time", tickets: "", status: "" }
-    ];
-
     /* YouTube IDs (the part after "v=" in the link). Blank = the Watch section stays hidden. */
     const VIDEOS = [
       { id: "", caption: "Live at The Sultan Room" },
       { id: "", caption: "Live at Union Pool" }
     ];
-    /* =========================================================== */
 
     (function () {
-      const today = new Date(); today.setHours(0, 0, 0, 0);
-      const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-      const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-      function row(s, isPast) {
-        const d = parse(s.date);
-        const dow = d.toLocaleDateString("en-US", { weekday: "short" });
-        const md = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-        const status = (s.status || "").toLowerCase();
-        let action = "";
-        if (!isPast) {
-          if (status === "sold out") action = '<span class="tag sold">Sold Out</span>';
-          else if (s.tickets) action = '<a class="tix" href="' + esc(s.tickets) + '" target="_blank" rel="noopener">Tickets</a>';
-          else if (status === "free") action = '<span class="tag free">Free Show</span>';
-        } else if (status === "sold out") {
-          action = '<span class="tag sold">Sold Out</span>';
-        }
-        return '<li class="show">' +
-          '<div class="date"><div class="dow">' + dow + '</div><div class="md">' + md + '</div><div class="yr">' + d.getFullYear() + '</div></div>' +
-          '<div class="show-info"><strong>' + esc(s.venue) + '</strong><span class="where">' + esc(s.city) + '</span>' +
-          (s.note ? '<br><span class="note">' + esc(s.note) + (status === "free" && isPast ? " • Free" : "") + '</span>' : "") + '</div>' +
-          '<div class="show-action">' + action + '</div></li>';
-      }
-
-      const upcoming = SHOWS.filter(s => parse(s.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
-      const past = SHOWS.filter(s => parse(s.date) < today).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
-
-      document.getElementById("upcoming").innerHTML = upcoming.map(s => row(s, false)).join("");
+      const upcoming = BDC.upcoming();
+      document.getElementById("upcoming").innerHTML = BDC.render(upcoming, false);
       document.getElementById("no-shows").hidden = upcoming.length > 0;
-      if (past.length) {
-        document.getElementById("past").innerHTML = past.map(s => row(s, true)).join("");
-        document.getElementById("past-wrap").hidden = false;
-      }
 
       const vids = VIDEOS.filter(v => v.id && v.id.trim());
       if (vids.length) {
         document.getElementById("video-grid").innerHTML = vids.map(v =>
           '<div class="video-card"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id.trim()) +
-          '" title="' + esc(v.caption) + '" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div><p>' + esc(v.caption) + '</p></div>'
+          '" title="' + BDC.esc(v.caption) + '" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div><p>' + BDC.esc(v.caption) + '</p></div>'
         ).join("");
         document.getElementById("watch").hidden = false;
       } else {
