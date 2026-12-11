@@ -1,0 +1,163 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Busy's Dead Collective Technical Rider</title><style>
+@page { size: Letter; margin: 0.4in 0.5in; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 9.5pt/1.35 Helvetica, Arial, sans-serif; color: #111; }
+:root { --surface:#fff; --surface-hover:#eee; --muted:#555; --text:#111; --loud:#2563eb; --accent-secondary:#6043BC; --brand-gold:#8a8420; }
+header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid; border-image: linear-gradient(90deg,#6043BC,#F87784) 1; padding-bottom:6px; margin-bottom:10px; }
+header h1 { font-size:18pt; letter-spacing:-0.01em; }
+header p { color:#444; font-size:9pt; text-align:right; }
+h2 { font-size:10pt; text-transform:uppercase; letter-spacing:0.06em; color:#6043BC; margin:9px 0 4px; }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:1px 14px; }
+dt { font-weight:700; } dd { color:#222; }
+.note { font-size:8pt; color:#555; margin-bottom:4px; }
+.plot { border:1px solid #999; width:76%; margin:0 auto; }
+.stage-svg { display:block; width:100%; height:auto; }
+.sp-stage { fill:#fff; stroke:#666; stroke-width:1.5; }
+.sp-box { fill:#fff; stroke:#333; stroke-width:1; }
+.sp-dash { stroke-dasharray:2 2; }
+.sp-kit { fill:#f0f0f0; stroke-width:1.8; }
+.sp-loud { fill:#e6efff; stroke:#2563eb; stroke-width:1.5; }
+.sp-lead { stroke-width:2.2; }
+.sp-tag { fill:#333; } .sp-tag-loud { fill:#2563eb; }
+.sp-tagtxt { fill:#fff; font:700 7px Helvetica, Arial, sans-serif; }
+.sp-label { fill:#444; font:700 8.5px Helvetica, Arial, sans-serif; }
+.sp-side { fill:#6043BC; font:700 7.5px Helvetica, Arial, sans-serif; }
+.sp-legend { fill:#444; font:400 7px Helvetica, Arial, sans-serif; }
+.sp-t1 { fill:#111; font:700 8px Helvetica, Arial, sans-serif; }
+.sp-t2 { fill:#444; font:400 7px Helvetica, Arial, sans-serif; }
+.sp-t3 { fill:#1d4ed8; font:700 7px Helvetica, Arial, sans-serif; }
+.cols { display:grid; grid-template-columns: 1fr; gap:0; }
+table { width:100%; border-collapse:collapse; font-size:8.5pt; line-height:1.15; }
+th, td { text-align:left; padding:1.6px 6px; border-bottom:1px solid #ccc; }
+thead th { background:#eee; }
+tr.loud-row td, tr.loud-row th { background:#e6efff; }
+tr.optional-row td { font-style:italic; color:#555; }
+.lv-p { font-weight:700; } .lv-l, .lv-n { color:#777; }
+.split { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+.visually-hidden { display:none; }
+footer { margin-top:8px; font-size:8pt; color:#555; text-align:center; }
+</style></head><body>
+<header><h1>Busy's Dead Collective &mdash; Technical Rider</h1><p>5-piece + optional backup singer &bull; 2026</p></header>
+<h2>Overview</h2><dl class="rider-facts">
+          <dt>Lineup</dt>
+          <dd>Drums, bass, lead guitar + vocal, rhythm guitar + vocal, keys (two keyboards) + vocal. Backup singer on some dates.</dd>
+          <dt>Inputs</dt>
+          <dd>14 (13 without backup singer)</dd>
+          <dt>Monitor mixes</dt>
+          <dd>6 (Mix 6 only with backup singer)</dd>
+          <dt>Power</dt>
+          <dd>AC drops at upstage left (bass), stage left &amp; center (guitars), stage right (keys), upstage center (drums). Pedalboard power for bass, lead guitar, and rhythm guitar.</dd>
+          <dt>Day-of-show contact</dt><dd>Brian McQuade &mdash; 917-796-8123 &mdash; busymcquade@gmail.com</dd>
+          <dt>Heads up</dt>
+          <dd>The lead guitar amp is loud. Plan monitor and FOH levels around it.</dd>
+        </dl>
+<h2>Stage Plot</h2><p class="note">Audience at the bottom. Stage left and stage right are from the band's point of view, facing the audience. Blue = loud source.</p>
+<div class="plot"><svg class="stage-svg" viewBox="0 0 504 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stage-title stage-desc">
+            <title id="stage-title">Busy's Dead Collective stage plot</title>
+            <desc id="stage-desc">Drums upstage center. Bass and bass amp upstage left, on the hi-hat side of the kit. Front line from stage left to stage right: lead guitar, rhythm guitar, backup vocal (when present), keys. Amps sit behind the guitars and keys.</desc>
+
+            <rect class="sp-stage" x="0.75" y="0.75" width="502.5" height="198.5"/>
+            <text class="sp-label" x="252" y="14" text-anchor="middle">▲  UPSTAGE  ▲</text>
+            <text class="sp-side" x="10" y="14">◀ STAGE RIGHT</text>
+            <text class="sp-side" x="494" y="14" text-anchor="end">STAGE LEFT ▶</text>
+            <text class="sp-label" x="252" y="196" text-anchor="middle">▼  DOWNSTAGE (AUDIENCE)  ▼</text>
+            <rect class="sp-box sp-loud" x="10" y="188" width="8" height="8"/>
+            <text class="sp-legend" x="22" y="194.5">= loud source</text>
+
+            <!-- Drums -->
+            <rect class="sp-box sp-kit" x="192" y="28" width="120" height="50"/>
+            <text class="sp-t1" x="252" y="47" text-anchor="middle">DRUM KIT</text>
+            <text class="sp-t2" x="252" y="57" text-anchor="middle">Kick, Snare, Toms, OH</text>
+            <rect class="sp-tag" x="222" y="61" width="60" height="13"/>
+            <text class="sp-tagtxt" x="252" y="70" text-anchor="middle">Mon Mix 5</text>
+
+            <!-- Bass (upstage left) -->
+            <rect class="sp-box" x="320" y="24" width="88" height="46"/>
+            <text class="sp-t1" x="364" y="40" text-anchor="middle">BASS</text>
+            <text class="sp-t2" x="364" y="50" text-anchor="middle">DI (post-pedals)</text>
+            <text class="sp-t2" x="364" y="60" text-anchor="middle">Pedals</text>
+            <rect class="sp-tag" x="320" y="71" width="88" height="13"/>
+            <text class="sp-tagtxt" x="364" y="80" text-anchor="middle">Mon Mix 1</text>
+            <rect class="sp-box sp-dash" x="420" y="24" width="70" height="46"/>
+            <text class="sp-t1" x="455" y="45" text-anchor="middle">[ BASS AMP ]</text>
+            <text class="sp-t2" x="455" y="55" text-anchor="middle">Power Drop</text>
+
+            <!-- Amps row -->
+            <rect class="sp-box sp-dash" x="48" y="87" width="78" height="34"/>
+            <text class="sp-t1" x="87" y="102" text-anchor="middle">[ KEYS AMP ]</text>
+            <text class="sp-t2" x="87" y="112" text-anchor="middle">Power Drop</text>
+            <rect class="sp-box sp-dash" x="268" y="87" width="78" height="34"/>
+            <text class="sp-t1" x="307" y="102" text-anchor="middle">[ RHYTHM AMP ]</text>
+            <text class="sp-t2" x="307" y="112" text-anchor="middle">SM57</text>
+            <rect class="sp-box sp-dash sp-loud" x="378" y="87" width="78" height="34"/>
+            <text class="sp-t1" x="417" y="97" text-anchor="middle">[ LEAD GTR AMP ]</text>
+            <text class="sp-t2" x="417" y="107" text-anchor="middle">LOUD</text>
+            <text class="sp-t2" x="417" y="117" text-anchor="middle">SM57</text>
+
+            <!-- Front line -->
+            <rect class="sp-box" x="43" y="124" width="88" height="46"/>
+            <text class="sp-t1" x="87" y="140" text-anchor="middle">KEYS (x2)</text>
+            <text class="sp-t2" x="87" y="150" text-anchor="middle">+ Vocal Mic</text>
+            <text class="sp-t2" x="87" y="160" text-anchor="middle">2 DI Boxes</text>
+            <rect class="sp-tag" x="43" y="171" width="88" height="13"/>
+            <text class="sp-tagtxt" x="87" y="180" text-anchor="middle">Mon Mix 4</text>
+
+            <rect class="sp-box sp-dash" x="153" y="124" width="88" height="46"/>
+            <text class="sp-t1" x="197" y="140" text-anchor="middle">BACKUP VOCAL</text>
+            <text class="sp-t2" x="197" y="150" text-anchor="middle">(When Present)</text>
+            <text class="sp-t2" x="197" y="160" text-anchor="middle">Vocal Mic</text>
+            <rect class="sp-tag" x="153" y="171" width="88" height="13"/>
+            <text class="sp-tagtxt" x="197" y="180" text-anchor="middle">Mon Mix 6</text>
+
+            <rect class="sp-box" x="263" y="124" width="88" height="46"/>
+            <text class="sp-t1" x="307" y="140" text-anchor="middle">RHYTHM GUITAR</text>
+            <text class="sp-t2" x="307" y="150" text-anchor="middle">+ Vocal Mic</text>
+            <text class="sp-t2" x="307" y="160" text-anchor="middle">Pedals</text>
+            <rect class="sp-tag" x="263" y="171" width="88" height="13"/>
+            <text class="sp-tagtxt" x="307" y="180" text-anchor="middle">Mon Mix 3</text>
+
+            <rect class="sp-box sp-loud sp-lead" x="373" y="124" width="88" height="46"/>
+            <text class="sp-t1" x="417" y="140" text-anchor="middle">LEAD GUITAR</text>
+            <text class="sp-t2" x="417" y="150" text-anchor="middle">+ Vocal Mic / Pedals</text>
+            <text class="sp-t3" x="417" y="160" text-anchor="middle">HIGH STAGE VOLUME</text>
+            <rect class="sp-tag sp-tag-loud" x="373" y="171" width="88" height="13"/>
+            <text class="sp-tagtxt" x="417" y="180" text-anchor="middle">Mon Mix 2</text>
+          </svg></div>
+<h2>Input List</h2><table class="rider-table input-table">
+            <caption class="visually-hidden">Input list by channel</caption>
+            <thead>
+              <tr><th scope="col">CH</th><th scope="col">Source</th><th scope="col">Mic / DI</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Kick</td><td>Beta 52</td><td>Short stand</td></tr>
+              <tr><td>2</td><td>Snare</td><td>SM57</td><td>Top</td></tr>
+              <tr><td>3</td><td>Rack Tom</td><td>e604</td><td>Clip-on</td></tr>
+              <tr><td>4</td><td>Floor Tom</td><td>e604</td><td>Clip-on</td></tr>
+              <tr><td>5</td><td>Overhead</td><td>SM81</td><td>Boom stand</td></tr>
+              <tr><td>6</td><td>Bass</td><td>XLR DI out</td><td>Post-pedals; upstage left by hi-hat</td></tr>
+              <tr class="loud-row"><td>7</td><td>Lead Guitar Amp</td><td>SM57</td><td>Stage left; loud amp</td></tr>
+              <tr><td>8</td><td>Rhythm Guitar Amp</td><td>SM57</td><td>Center</td></tr>
+              <tr><td>9</td><td>Keys 1 (upper)</td><td>Active DI</td><td>Stage right</td></tr>
+              <tr><td>10</td><td>Keys 2 (lower)</td><td>Active DI</td><td>Stage right</td></tr>
+              <tr><td>11</td><td>Vocal &ndash; Lead Guitar</td><td>SM58</td><td>Stage left, boom</td></tr>
+              <tr><td>12</td><td>Vocal &ndash; Rhythm Guitar</td><td>SM58</td><td>Center, boom</td></tr>
+              <tr><td>13</td><td>Vocal &ndash; Keys</td><td>SM58</td><td>Stage right, boom</td></tr>
+              <tr class="optional-row"><td>14</td><td>Backup Vocal</td><td>SM58</td><td>Between rhythm guitar and keys; only when present</td></tr>
+            </tbody>
+          </table>
+<h2>Monitor Mixes</h2><p class="note"><b>Primary</b> = main focus &bull; Medium = clearly present &bull; Low = just audible &bull; &mdash; = none &bull; K/S = kick and snare only. Starting points; we'll fine-tune at soundcheck.</p><table class="rider-table mix-table">
+            <caption class="visually-hidden">Monitor mix contents by player</caption>
+            <thead>
+              <tr><th scope="col">Mix</th><th scope="col">Player</th><th scope="col">Drums</th><th scope="col">Bass</th><th scope="col">Lead Gtr</th><th scope="col">Rhythm Gtr</th><th scope="col">Keys</th><th scope="col">Vocals</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><th scope="row">Bass</th><td class="lv-p">Primary (K/S)</td><td class="lv-n">&mdash;</td><td>Medium</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td></tr>
+              <tr class="loud-row"><td>2</td><th scope="row">Lead Guitar</th><td>Medium (Kick)</td><td>Medium</td><td class="lv-p">Primary</td><td class="lv-l">Low</td><td>Medium</td><td class="lv-p">Primary</td></tr>
+              <tr><td>3</td><th scope="row">Rhythm Guitar</th><td class="lv-n">&mdash;</td><td class="lv-n">&mdash;</td><td class="lv-n">&mdash;</td><td class="lv-p">Primary</td><td>Medium</td><td>Own Primary, others Medium</td></tr>
+              <tr><td>4</td><th scope="row">Keys</th><td class="lv-n">&mdash;</td><td class="lv-n">&mdash;</td><td>Medium</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td></tr>
+              <tr><td>5</td><th scope="row">Drums</th><td class="lv-n">&mdash;</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td></tr>
+              <tr class="optional-row"><td>6</td><th scope="row">Backup Vocal</th><td class="lv-n">&mdash;</td><td class="lv-p">Primary</td><td class="lv-n">&mdash;</td><td>Medium</td><td class="lv-p">Primary</td><td class="lv-p">Primary</td></tr>
+            </tbody>
+          </table>
+<footer>Questions before load-in: Brian McQuade &bull; 917-796-8123 &bull; busymcquade@gmail.com</footer>
+</body></html>
