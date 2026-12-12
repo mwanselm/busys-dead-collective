@@ -10,6 +10,11 @@
      city:  "Neighborhood",
      event: "Optional event name",
      notes: "Optional note about the night",
+     lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", ...]   (optional) who played
+     guests: ["Kara Cavanaugh"]   (optional) sit-ins, listed as "with ..."
+     singers: { K: "Kara" }       (optional) who an initial means at THIS show,
+                                  when it isn't the usual person in the key below
+     (Each musician's instrument comes from the MUSICIANS list below.)
      recording: "Optional Archive.org link, e.g. https://archive.org/details/...",
      (YouTube videos go in assets/shows.js under VIDEOS. They attach to the
       show with the same date and venue automatically.)
@@ -50,12 +55,34 @@
    them in the key ("B" stays "B" until you add a name).
    Shows without {initials} simply don't show singer credits. */
 const SINGERS = {
-  B: "",
-  M: "",
-  T: "",
-  K: "",
+  B: "Busy",
+  M: "Mark",
+  T: "Tyson",
+  K: "",          // varies: Kevin (no Tyson) or Kara; set per show with singers: { K: "..." }
   C: "Cam",
   ALL: "Everyone"
+};
+
+
+/* ---------- Musicians ----------
+   What each person plays, shown next to their name in a show's lineup.
+   Spell names exactly as in the lineup/guests lists. "of" is optional
+   (another band they're known for). */
+const MUSICIANS = {
+  "Brian \"Busy\" McQuade": { plays: "guitar, vocals" },
+  "Mark Anselm":       { plays: "guitar, vocals" },
+  "Tyson Lewis":       { plays: "keys, vocals" },
+  "Brian Stollery":    { plays: "bass, vocals" },
+  "Miles Spillane":    { plays: "drums, vocals" },
+  "Alex Dube":         { plays: "bass" },
+  "Kevin Uehlinger":   { plays: "keys, vocals", of: "High Time" },
+  "Matt Iselin":       { plays: "keys", of: "Half Step" },
+  "Cam":               { plays: "guitar, vocals" },
+  "Kara Cavanaugh":    { plays: "vocals" },
+  "Ava Jones":         { plays: "vocals" },
+  "Natalie Braha":     { plays: "vocals" },
+  "Dan Dolgin":        { plays: "bass" },
+  "Ben Engel":         { plays: "drums" }
 };
 
 
@@ -71,6 +98,7 @@ const SETLISTS = [
     date: "2024-11-21",
     venue: "Alphaville",
     city: "Bushwick, Brooklyn",
+    guests: ["Cam"],
     recording: "",
     sets: []
   },
@@ -78,6 +106,7 @@ const SETLISTS = [
     date: "2026-11-28",
     venue: "Bowery Palace",
     city: "Manhattan",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery", "Miles Spillane"],
     event: "",
     notes: "",
     recording: "",
@@ -119,6 +148,9 @@ const SETLISTS = [
     date: "2026-10-17",
     venue: "The Sultan Room Rooftop",
     city: "Bushwick, Brooklyn",
+    singers: { K: "Kara" },
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery", "Miles Spillane"],
+    guests: ["Kara Cavanaugh"],
     event: "",
     notes: "",
     recording: "",
@@ -150,6 +182,7 @@ const SETLISTS = [
     date: "2026-08-27",
     venue: "The Cobra Club",
     city: "Bushwick, Brooklyn",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery", "Miles Spillane"],
     event: "",
     notes: "",
     recording: "",
@@ -184,6 +217,7 @@ const SETLISTS = [
     date: "2026-06-14",
     venue: "(Le) Poisson Rouge",
     city: "Greenwich Village",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery", "Miles Spillane"],
     event: "Season of What festival",
     notes: "Co-presented with High Time. We joined High Time for part of their set, then played the third set.",
     recording: "",
@@ -244,6 +278,7 @@ const SETLISTS = [
     date: "2026-01-24",
     venue: "The Sultan Room",
     city: "Bushwick, Brooklyn",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Miles Spillane", "Alex Dube"],
     event: "",
     notes: "The recording credits Kara Cavanaugh alongside the band.",
     recording: "https://archive.org/details/buys-dead-collective-2026-1-24",
@@ -277,6 +312,7 @@ const SETLISTS = [
     date: "2025-11-22",
     venue: "Union Pool",
     city: "Williamsburg, Brooklyn",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Miles Spillane"],
     event: "",
     notes: "",
     recording: "",
@@ -341,6 +377,7 @@ const SETLISTS = [
     date: "2025-06-07",
     venue: "Union Pool",
     city: "Williamsburg, Brooklyn",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Miles Spillane"],
     event: "",
     notes: "",
     recording: "https://archive.org/details/busysdeadcollectiveunionpool6725",
@@ -372,6 +409,7 @@ const SETLISTS = [
     date: "2025-04-25",
     venue: "Sugar Mouse",
     city: "Manhattan",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery", "Miles Spillane"],
     event: "",
     notes: "",
     recording: "",
@@ -400,6 +438,7 @@ const SETLISTS = [
     date: "2025-03-29",
     venue: "The Sultan Room",
     city: "Bushwick, Brooklyn",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery", "Miles Spillane"],
     event: "",
     notes: "",
     recording: "",
@@ -440,6 +479,8 @@ const SETLISTS = [
     date: "2025-02-22",
     venue: "Union Pool",
     city: "Williamsburg, Brooklyn",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Miles Spillane"],
+    guests: ["Dan Dolgin"],
     event: "",
     notes: "",
     recording: "",
@@ -470,6 +511,7 @@ const SETLISTS = [
     date: "2025-01-11",
     venue: "The Sultan Room",
     city: "Bushwick, Brooklyn",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery"],
     event: "Annual Dead Night",
     notes: "With DJ Eat Records.",
     recording: "https://archive.org/details/Busys-Dead-Collective-1-11-25",
@@ -503,6 +545,7 @@ const SETLISTS = [
     date: "2024-10-05",
     venue: "Home Sweet Home",
     city: "Lower East Side, Manhattan",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery", "Miles Spillane"],
     event: "Ways and Means",
     notes: "",
     recording: "",
@@ -540,6 +583,7 @@ const SETLISTS = [
     date: "2024-09-26",
     venue: "The Keep",
     city: "Bushwick, Brooklyn",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery", "Miles Spillane"],
     event: "",
     notes: "Set 1 was a palindrome: Cumberland Blues > Not Fade Away > Morning Dew > Not Fade Away > Cumberland Blues.",
     recording: "",
@@ -604,6 +648,7 @@ const SETLISTS = [
     date: "2024-04-23",
     venue: "Bar Freda",
     city: "Ridgewood, Queens",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Alex Dube"],
     event: "",
     notes: "",
     recording: "",
@@ -684,6 +729,7 @@ const SETLISTS = [
     date: "2023-07-09",
     venue: "The Sultan Room",
     city: "Bushwick, Brooklyn",
+    guests: ["Matt Iselin"],
     event: "",
     notes: "",
     recording: "",
@@ -739,6 +785,8 @@ const SETLISTS = [
     date: "2026-10-31",
     venue: "Wedding",
     city: "NC",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Miles Spillane", "Alex Dube"],
+    guests: ["Natalie Braha"],
     event: "Private event",
     notes: "",
     recording: "",
@@ -807,6 +855,8 @@ const SETLISTS = [
     date: "2026-02-21",
     venue: "Warsaw",
     city: "Greenpoint, Brooklyn",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Miles Spillane", "Alex Dube"],
+    guests: ["Ava Jones"],
     event: "Private event",
     notes: "A wedding celebration: one long set.",
     recording: "",
@@ -840,6 +890,8 @@ const SETLISTS = [
     date: "2026-02-19",
     venue: "Berlin",
     city: "East Village, Manhattan",
+    guests: ["Cam"],
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Miles Spillane", "Alex Dube"],
     event: "",
     notes: "",
     recording: "",
@@ -872,6 +924,8 @@ const SETLISTS = [
     date: "2025-01-04",
     venue: "Mona's",
     city: "East Village, Manhattan",
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery", "Miles Spillane"],
+    guests: ["Ben Engel"],
     event: "Private event",
     notes: "",
     recording: "",
@@ -908,6 +962,7 @@ const SETLISTS = [
     date: "2022-11-20",
     venue: "Skinny Dennis",
     city: "",
+    guests: ["Cam"],
     event: "",
     notes: "",
     recording: "",
@@ -958,6 +1013,9 @@ const SETLISTS = [
     date: "2023-01-15",
     venue: "The Sultan Room",
     city: "Bushwick, Brooklyn",
+    guests: ["Cam"],
+    singers: { K: "Kevin" },
+    lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Brian Stollery", "Kevin Uehlinger", "Miles Spillane"],
     event: "",
     notes: "",
     recording: "",
