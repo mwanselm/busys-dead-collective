@@ -691,8 +691,22 @@
 
       /* ---------- State ---------- */
       const params = new URLSearchParams(location.search);
-      const state = { q: params.get("q") || "", year: params.get("year") || "all", rec: params.get("rec") === "1", vid: params.get("video") === "1", vox: params.get("vox") === "1", jams: params.get("jams") === "1", newest: params.get("sort") !== "oldest", open: new Set(), playing: new Set(), playingYt: new Set() };
-      document.addEventListener("bdc:play", e => state.playingYt.add(e.detail));
+      const state = { q: params.get("q") || "", year: params.get("year") || "all", rec: params.get("rec") === "1", vid: params.get("video") === "1", vox: params.get("vox") === "1", jams: params.get("jams") === "1", newest: params.get("sort") !== "oldest", open: new Set(), playing: new Set() };
+
+      /* Only one thing plays at a time: a video or an Archive.org recording. */
+      function stopAudio(root) {
+        (root || document).querySelectorAll(".listen .player").forEach(p => {
+          const li = p.closest(".show"), sh = li && shows.find(s => s.id === li.id);
+          if (!sh) return;
+          state.playing.delete(sh.id);
+          p.closest(".listen").outerHTML = listenHtml(sh);
+        });
+      }
+      function stopAll(root) {
+        if (typeof BDC !== "undefined" && BDC.stopVideos) BDC.stopVideos(root);
+        stopAudio(root);
+      }
+      document.addEventListener("bdc:play", () => stopAudio());
 
       const $ = id => document.getElementById(id);
       const qEl = $("q");
@@ -753,7 +767,7 @@
       /* ---------- Videos (YouTube) ---------- */
       function watchHtml(sh) {
         return '<div class="watch"><h4>' + CAM + (sh.videos.length === 1 ? "Video" : sh.videos.length + " videos") + '</h4><div class="watch-grid">' +
-          sh.videos.map(v => BDC.videoCard(v, { compact: true, playing: state.playingYt.has(v.id) })).join("") + "</div></div>";
+          sh.videos.map(v => BDC.videoCard(v, { compact: true })).join("") + "</div></div>";
       }
 
       // Open a show, start one of its videos and bring it into view
@@ -953,6 +967,7 @@
         if (tog) {
           const id = tog.dataset.toggle, li = document.getElementById(id);
           const nowOpen = !li.classList.contains("open");
+          if (!nowOpen) stopAll(li);   // closing a show stops anything playing in it
           li.classList.toggle("open", nowOpen);
           tog.setAttribute("aria-expanded", String(nowOpen));
           nowOpen ? state.open.add(id) : state.open.delete(id);
@@ -962,6 +977,7 @@
         const play = e.target.closest("[data-play]");
         if (play) {
           const id = play.dataset.play;
+          stopAll();
           state.playing.add(id);
           const sh = shows.find(s => s.id === id);
           play.closest(".listen").outerHTML = listenHtml(sh);
