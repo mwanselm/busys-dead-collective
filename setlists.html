@@ -309,6 +309,11 @@
     .vox-group { display: inline-flex; gap: 3px; margin-left: 4px; vertical-align: 1px; }
     .vox-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
     .vox-key .k { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+    .debut { color: var(--brand-gold, #F5C04A); font-weight: 800; font-size: 0.95em; margin-left: 1px; }
+    sup.debut { vertical-align: 0.35em; line-height: 0; }
+    .debut-key { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+    .debut-key .debut { margin-right: 4px; }
+    .song-card .first-played { grid-column: 1 / -1; margin: 0; font-size: 0.85rem; color: var(--muted); }
     .vox-none { margin-top: 12px; font-size: 0.85rem; color: var(--muted); font-style: italic; }
     /* Jams: tie-dye switch + teal chord notes */
     .jam-switch .lbl {
@@ -511,7 +516,7 @@
       Try part of a song title, like “scarlet” or “jack straw”, or a venue.
     </div>
 
-    <p class="legend"><span class="segue">&rarr;</span> means the song segued straight into the next one. <span class="song-vid" aria-hidden="true" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span> means it's on video. Click any song to see every time we've played it.</p>
+    <p class="legend"><span class="segue">&rarr;</span> means the song segued straight into the next one. <span class="song-vid" aria-hidden="true" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span> means it's on video. <span class="debut">*</span> means the first time we played it. Click any song to see every time we've played it.</p>
   </main>
 
   <footer>
@@ -640,6 +645,25 @@
           e.plays++;
           if (!seen.has(song.key)) { e.shows.push(sh); seen.add(song.key); }
         });
+      });
+
+      /* ---------- Debuts ("*first time played") ----------
+         Worked out automatically: a song's debut is the earliest show in this
+         archive where it shows up (in a setlist, or in a video from a show with
+         no setlist). The band's very first show isn't starred, since every song
+         there was new. */
+      const chron = [...shows].sort((a, b) => a.dt.date - b.dt.date);
+      const firstShow = chron.find(sh => sh.sets.length || sh.videos.length);
+      const debutOf = new Map();   // song key -> show
+      chron.forEach(sh => {
+        sh.debuts = new Set();
+        const keys = sh.songs.map(x => x.key).concat([...sh.songVids.keys()]);
+        keys.forEach(k => {
+          if (NOT_SONGS.has(k) || debutOf.has(k)) return;
+          debutOf.set(k, sh);
+          if (sh !== firstShow) sh.debuts.add(k);
+        });
+        if (sh.debuts.size) sh.haystack += " debut debuts first time played";
       });
 
       /* ---------- Jams ---------- */
@@ -800,6 +824,7 @@
           const first = sorted[0], last = sorted[sorted.length - 1];
           return '<article class="song-card"><div><h2>' + esc(e.title) + '</h2></div>' +
             '<div class="count"><b>' + e.shows.length + '</b><span>' + (e.shows.length === 1 ? "show" : "shows") + "</span></div>" +
+            (debutOf.has(e.key) && e.shows.length > 1 ? '<p class="first-played">First played ' + esc(longDate(debutOf.get(e.key))) + " &middot; " + esc(debutOf.get(e.key).venue) + "</p>" : "") +
             '<div class="dates">' + [...e.shows].sort((a, b) => b.dt.date - a.dt.date).map(sh =>
               '<a href="#' + esc(sh.id) + '" data-jump="' + esc(sh.id) + '">' + esc(longDate(sh)) + " &middot; " + esc(sh.venue) + "</a>").join("") + "</div>" +
             spotVideos(e) + "</article>";
@@ -820,6 +845,7 @@
           const p = dateParts(sh);
           const open = state.open.has(sh.id) || (q && hits > 0);
           const songCount = sh.songs.filter(s => !NOT_SONGS.has(s.key)).length;
+          const starred = new Set();   // star only the first time a debut appears in the show
           const setsHtml = sh.sets.map(set => {
             const items = set.items.map(it => {
               if (it.label) return '<li class="label">' + esc(it.label) + "</li>";
@@ -827,10 +853,13 @@
               const isSong = !NOT_SONGS.has(it.key);
               const jamNote = isJamNote(it);
               const jamLine = it.key === "jam" && !!it.note;   // a "Jam" with chord details: only shown with Show jams
+              const debut = isSong && sh.debuts.has(it.key) && !starred.has(it.key);
+              if (debut) starred.add(it.key);
               const title = isSong
                 ? '<a class="song-link' + (isMatch ? " match" : "") + '" href="?q=' + encodeURIComponent(it.title) + '" data-song="' + esc(it.title) + '">' + esc(it.title) + "</a>"
                 : '<span class="song-link">' + esc(it.title) + "</span>";
               return '<li class="song' + (jamLine ? " jam-line" : "") + '"><span>' + title +
+                (debut ? '<sup class="debut" title="First time played">*</sup>' : "") +
                 (it.singers.length ? '<span class="vox-group">' + it.singers.map(k => voxChip(k, sh)).join("") + "</span>" : "") +
                 (it.note ? (jamNote ? ' <span class="jam-note">' + esc(it.note) + "</span>" : ' <span class="song-note">(' + esc(it.note) + ")</span>") : "") +
                 (sh.songVids.has(it.key) ? sh.songVids.get(it.key).slice(0, 1).map(v =>
@@ -864,6 +893,7 @@
                 ? '<div class="vox-key"><span>Vocals:</span>' + sh.vox.map(k => '<span class="k">' + voxChip(k, sh) + (voxName(k, sh) ? esc(voxName(k, sh)) : "") + "</span>").join("") + "</div>"
                 : '<p class="vox-none">No vocal credits for this show yet.</p>') +
               (sh.sets.length ? '<div class="sets">' + setsHtml + "</div>" : '<p class="show-notes">Setlist not available.</p>') +
+              (starred.size ? '<p class="debut-key"><span class="debut">*</span> First time played' + (starred.size > 1 ? " (" + starred.size + " debuts)" : "") + "</p>" : "") +
               '<div class="show-foot"><button class="copy-link" type="button" data-copy="' + esc(sh.id) + '">Copy link to this setlist</button></div>' +
             "</div></li>";
         }).join("");
