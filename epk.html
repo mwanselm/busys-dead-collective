@@ -336,6 +336,32 @@
       .recent .show-action:empty { display: none; }
     }
 
+    /* By the numbers */
+    .numbers {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .numbers li {
+      background: linear-gradient(160deg, rgba(96, 67, 188, 0.28), rgba(248, 119, 132, 0.1));
+      border: 1px solid rgba(164, 145, 242, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .numbers b {
+      display: block;
+      font-size: 1.9rem;
+      line-height: 1.1;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
     /* Promotion */
     .promo-lede { color: #d1d5db; max-width: 680px; }
     .promo-points {
@@ -496,7 +522,7 @@
       <p class="tagline">
         Grateful Dead and Jerry Garcia Band, played loose and played long: deep cuts, open-ended jams, and the occasional jamtronica detour.
       </p>
-      <p class="hero-note">Sold out Union Pool &amp; The Sultan Room</p>
+      <p class="hero-note">Sold out Union Pool &bull; 200+ tickets as the only band on the bill</p>
       <div class="cta-row">
         <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry" class="btn btn-primary">Book the Band</a>
         <a href="#watch" class="btn btn-secondary" data-needs-video>Watch Live</a>
@@ -518,13 +544,13 @@
       <div class="about-grid">
       <div>
       <p class="lede">
-        Busy's Dead Collective is a Brooklyn band playing the music of the Grateful Dead and the Jerry Garcia Band, with multi-set nights built for people who came to dance and stay late.
+        Busy's Dead Collective is a Brooklyn band playing the music of the Grateful Dead and the Jerry Garcia Band. Since 2022 we've been packing rooms around NYC with one-band, two-set nights built for people who came to dance and stay late.
       </p>
       <p>
         No two setlists look alike. A night might move from the classics into rarely played deep cuts, an acoustic JGB set, or a palindrome set that runs back to where it started. The jams go wherever the room takes them, sometimes into electronic territory.
       </p>
       <p>
-        The shows are community events too, with Shakedown vendor pop-ups, clothing drives, DJ sets, and shared bills with bands across NYC.
+        The shows are community events too, with Shakedown vendor pop-ups, clothing drives, DJ sets, and shared bills with bands across NYC. We bring our crowd with us, and we want to build that same community at your room.
       </p>
       </div>
       <img class="about-art" src="assets/crystal-ball.webp" alt="Crystal ball with a dancing skeleton in a tie-dye shirt and a rose" width="480" height="480" loading="lazy" />
@@ -534,6 +560,12 @@
     <!-- HIGHLIGHTS -->
     <section id="highlights">
       <h2>Highlights</h2>
+      <ul class="numbers">
+        <li><b>140</b>tickets: a sold-out Union Pool</li>
+        <li><b>200+</b>tickets at The Sultan Room and Alphaville, with no opener or co-headliner</li>
+        <li><b>2 sets</b>One band all night, no support act needed</li>
+        <li><b>Since 2022</b>Building a following across Brooklyn and NYC</li>
+      </ul>
       <ul class="milestones">
         <li class="card">
           <strong>Sold out Union Pool</strong>
@@ -577,11 +609,13 @@
         <div class="card">
           <h3>What We Can Bring</h3>
           <ul class="clean-list">
-            <li>Single set to multi-set nights</li>
+            <li>Two full sets, no support act needed</li>
+            <li>Or a single set on a shared bill</li>
             <li>Acoustic / JGB sets</li>
             <li>Palindrome sets</li>
             <li>Shakedown vendor pop-ups</li>
             <li>DJs between sets</li>
+            <li>Our own marketing team</li>
           </ul>
         </div>
       </div>
@@ -602,12 +636,13 @@
     <section id="promotion" hidden>
       <h2>We Promote Our Shows</h2>
       <p class="promo-lede">
-        We don't just show up and play. Ahead of our shows we run paid Meta ads on Instagram and Facebook, built from exciting edits of our own live footage and audio from previous shows. Your room gets promotion from us on top of whatever you're already doing.
+        We don't just show up and play. A small marketing team works every show with us, and we run paid Meta ads on Instagram and Facebook built from edits of our own live footage and audio. Your room gets promotion from us on top of whatever you're already doing, and we reach new crowds in your community, not just ours.
       </p>
       <ul class="promo-points">
         <li><strong>Paid Meta ads</strong>Instagram and Facebook campaigns we fund ourselves.</li>
         <li><strong>Real live footage</strong>Edits cut from our own shows, so people see exactly what they're coming to.</li>
         <li><strong>Real live audio</strong>Sound from previous shows, not stock music.</li>
+        <li><strong>NYC's Deadhead network</strong>Marketing with <a href="https://www.instagram.com/nyc_gd_club/" target="_blank" rel="noopener">@nyc_gd_club</a> (NYC Dead Club) and <a href="https://www.instagram.com/friendsomewhere/" target="_blank" rel="noopener">@friendsomewhere</a>, who reach Deadheads well beyond our own followers.</li>
       </ul>
       <div class="reel-grid" id="reel-grid"></div>
     </section>
@@ -617,7 +652,7 @@
         <div>
           <h2 style="margin-bottom: 6px;">Booking</h2>
           <p><strong>Brian McQuade</strong> &mdash; <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry" style="white-space: nowrap;">busymcquade@gmail.com</a> &mdash; <a href="tel:+19177968123" style="white-space: nowrap;">917-796-8123</a></p>
-          <p style="margin-top: 6px;">Send the date, room, and how much time you have. We can do a full multi-set night, a single set, or an acoustic set.</p>
+          <p style="margin-top: 6px;">Send the date, room, and how much time you have. Our usual night is one band, two sets of Dead and Jerry, and we can also do a single set or an acoustic set.</p>
         </div>
         <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry" class="btn btn-primary">Email for Dates</a>
       </div>
