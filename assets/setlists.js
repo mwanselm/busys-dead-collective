@@ -11,6 +11,8 @@
      event: "Optional event name",
      notes: "Optional note about the night",
      recording: "Optional Archive.org link, e.g. https://archive.org/details/...",
+     (YouTube videos go in assets/shows.js under VIDEOS. They attach to the
+      show with the same date and venue automatically.)
      unconfirmed: true,   (optional) shows an "Unconfirmed" label: the setlist hasn't
                           been approved by the band yet. Delete the line once it is.
      sets: [
@@ -29,6 +31,11 @@
      "Jack Straw {M}"                  initials in {curly braces} = who sang it (optional)
      "Jack Straw {M,B}"                more than one singer: separate with commas
      "-- Acoustic --"                  a line starting with "--" is a label inside a set
+     "Jam [Bm > Em > bass lick] >"     jam details: chords/notes on a Jam, Drums or Space line,
+     "Bertha [jam before the 2nd verse]"  or any note containing the word "jam", only appear
+                                       when visitors switch on "Show the jams". A Jam line
+                                       with details is hidden entirely when it's off; a plain
+                                       "Jam" (no details) always shows.
 
    Order inside a line doesn't matter: "Jack Straw [reprise] {M} >" works.
 
@@ -53,6 +60,20 @@ const SINGERS = {
 
 
 const SETLISTS = [
+  {
+    date: "2026-03-13",
+    venue: "7 Willow",
+    city: "Port Chester, NY",
+    recording: "",
+    sets: []
+  },
+  {
+    date: "2024-11-21",
+    venue: "Alphaville",
+    city: "Bushwick, Brooklyn",
+    recording: "",
+    sets: []
+  },
   {
     date: "2026-11-28",
     venue: "Bowery Palace",
