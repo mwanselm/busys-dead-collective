@@ -47,6 +47,47 @@ const SINGERS = {
 
 const SETLISTS = [
   {
+    date: "2026-11-28",
+    venue: "Bowery Palace",
+    city: "Manhattan",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Cold Rain and Snow {B}",
+        "The Greatest Story Ever Told {M} >",
+        "Jam [C7 short jam > Gm7] >",
+        "Here Comes Sunshine {B} >",
+        "My Brother Esau {M} >",
+        "Jam [F and C hits] >",
+        "Ruben and Cherise {B} >",
+        "Jam [end hits become E Lydian jam, fall off] >",
+        "My Brother Esau [solo]",
+        "My Brother Esau {M} >",
+        "Jam [ending hits on C become the Here Comes Sunshine intro]",
+        "Here Comes Sunshine {B} >",
+        "Jam [Gm to C toggle jam]",
+        "Jam [C jam > C, Bb, F jam of Greatest Story]",
+        "The Greatest Story Ever Told {M}"
+      ]},
+      { name: "Set 2", songs: [
+        "Mr. Charlie {T}",
+        "Dear Prudence {B}",
+        "Throwing Stones {M} >",
+        "Jam [E7 jam > Bm > B7]",
+        "Scarlet Begonias {B} >",
+        "Jam [Bm > Em > bass lick]",
+        "The Other One {M} >",
+        "Jam [E vamp]",
+        "Throwing Stones {M}",
+        "Good Lovin'",
+        "Don't Let Go",
+        "Ripple {B}"
+      ]}
+    ]
+  },
+  {
     date: "2026-10-17",
     venue: "The Sultan Room Rooftop",
     city: "Bushwick, Brooklyn",
@@ -503,7 +544,7 @@ const SETLISTS = [
   {
     date: "2024-07-18",
     venue: "Sleepwalk",
-    city: "Bushwick, Brooklyn",
+    city: "East Williamsburg, Brooklyn",
     event: "",
     notes: "",
     recording: "",
@@ -534,7 +575,7 @@ const SETLISTS = [
   {
     date: "2024-04-23",
     venue: "Bar Freda",
-    city: "Bushwick, Brooklyn",
+    city: "Ridgewood, Queens",
     event: "",
     notes: "",
     recording: "",
@@ -562,7 +603,7 @@ const SETLISTS = [
   {
     date: "2024-03-07",
     venue: "Sleepwalk",
-    city: "Bushwick, Brooklyn",
+    city: "East Williamsburg, Brooklyn",
     event: "",
     notes: "",
     recording: "",
@@ -638,7 +679,7 @@ const SETLISTS = [
   {
     date: "2023-06-11",
     venue: "Ponyboy",
-    city: "",
+    city: "Greenpoint, Brooklyn",
     event: "",
     notes: "",
     recording: "",
@@ -663,6 +704,170 @@ const SETLISTS = [
         "He's Gone >",
         "The Other One >",
         "Dancing in the Street"
+      ]}
+    ]
+  },
+  {
+    date: "2026-10-31",
+    venue: "Wedding",
+    city: "NC",
+    event: "Private event",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Ripple",
+        "How Sweet It Is",
+        "Mama Tried",
+        "Man Smart, Woman Smarter",
+        "Truckin' >",
+        "New Speedway Boogie >",
+        "Truckin'",
+        "Dire Wolf",
+        "Brown-Eyed Women"
+      ]},
+      { name: "Set 2", songs: [
+        "Dear Prudence",
+        "Jack Straw >",
+        "Franklin's Tower",
+        "Shakedown Street >",
+        "Good Lovin'",
+        "Turn On Your Love Light",
+        "Backwards Down the Number Line"
+      ]},
+      { name: "Encore", songs: [
+        "One More Saturday Night >",
+        "We Bid You Goodnight"
+      ]}
+    ]
+  },
+  {
+    date: "2026-10-24",
+    venue: "Private event",
+    city: "The Bronx",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "How Sweet It Is",
+        "Mama Tried",
+        "Viola Lee Blues",
+        "Man Smart, Woman Smarter",
+        "Scarlet Begonias >",
+        "New Speedway Boogie",
+        "Shakedown Street",
+        "Casey Jones"
+      ]},
+      { name: "Set 2", songs: [
+        "Feel Like a Stranger",
+        "Mr. Charlie",
+        "Help on the Way >",
+        "Franklin's Tower",
+        "The Music Never Stopped",
+        "China Cat Sunflower >",
+        "I Know You Rider"
+      ]},
+      { name: "Encore", songs: [
+        "Werewolves of London"
+      ]}
+    ]
+  },
+  {
+    date: "2026-02-21",
+    venue: "Warsaw",
+    city: "Greenpoint, Brooklyn",
+    event: "Private event",
+    notes: "A wedding celebration: one long set.",
+    recording: "",
+    sets: [
+      { name: "Set", songs: [
+        "The Golden Road (To Unlimited Devotion)",
+        "Not Fade Away",
+        "Man Smart, Woman Smarter",
+        "Turn On Your Love Light",
+        "I Second That Emotion",
+        "Ramble On Rose",
+        "Mama Tried",
+        "Don't Let Go",
+        "Dancing in the Street",
+        "They Love Each Other",
+        "The Stranger (Two Souls in Communion)",
+        "Samson and Delilah",
+        "Me and Bobby McGee",
+        "Tomorrow Is Forever",
+        "Must Have Been the Roses",
+        "Drums >",
+        "Space",
+        "Sugar Magnolia",
+        "Around and Around",
+        "We Bid You Goodnight"
+      ]}
+    ]
+  },
+  {
+    date: "2026-02-19",
+    venue: "Berlin",
+    city: "East Village, Manhattan",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Mystery Train",
+        "The Harder They Come",
+        "They Love Each Other",
+        "It Takes a Lot to Laugh, It Takes a Train to Cry",
+        "I Second That Emotion",
+        "Mission in the Rain"
+      ]},
+      { name: "Set 2", songs: [
+        "The Greatest Story Ever Told >",
+        "Don't Let Go >",
+        "Eyes of the World >",
+        "Estimated Prophet >",
+        "Eyes of the World >",
+        "Don't Let Go >",
+        "The Greatest Story Ever Told"
+      ]},
+      { name: "Encore", songs: [
+        "Feel Like a Stranger",
+        "Around and Around"
+      ]}
+    ]
+  },
+  {
+    date: "2025-01-04",
+    venue: "Mona's",
+    city: "East Village, Manhattan",
+    event: "Private event",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set 1", songs: [
+        "Bertha",
+        "Jack-a-Roe",
+        "Deep Elem Blues",
+        "Cassidy",
+        "Dire Wolf",
+        "Bird Song",
+        "Midnight Moonlight",
+        "Monkey and the Engineer",
+        "Goin' Down the Road Feeling Bad",
+        "Mama Tried"
+      ]},
+      { name: "Set 2", songs: [
+        "New Speedway Boogie",
+        "I Know You Rider",
+        "The Race Is On",
+        "Back on the Train",
+        "Friend of the Devil",
+        "Scarlet Begonias >",
+        "Space >",
+        "Big River"
+      ]},
+      { name: "Encore", songs: [
+        "Ripple"
       ]}
     ]
   }
