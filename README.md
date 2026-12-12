@@ -64,8 +64,9 @@ Edit **`assets/shows.js`**, and only that file. One line per show:
 ### Add YouTube videos
 In **`assets/shows.js`**, section 2 `VIDEOS`, fill in `id` with the part after `v=` in a YouTube URL (`https://www.youtube.com/watch?v=THIS_PART`). The video appears on **both** pages. The Watch sections and the Watch nav link stay hidden until at least one `id` is set.
 
-### Change the scrolling banner (main page)
-In **`assets/shows.js`**, section 5 `VENUES`, list the names that scroll across the banner on `index.html`.
+### The scrolling banner (main page)
+The banner announces the **next upcoming show**, built automatically from `SHOWS` in `assets/shows.js`: date, venue, neighborhood, the note, and "Tickets on sale", "Sold out" or "Free show" when set. It says "Tonight" on the day of a show and "Tomorrow" the day before, and moves on to the following show by itself. Tapping it opens the ticket link if there is one; otherwise it jumps to the show list.
+When nothing is booked, it scrolls venue names instead: the `VENUES` list (section 5 of `assets/shows.js`) plus any venue from `SHOWS`.
 
 ### Change the Instagram link
 In **`assets/shows.js`**, section 3 `INSTAGRAM`. Every Instagram link and button on both pages uses it. If the handle itself changes, also search both HTML files for the visible text `@busysdeadcollective`.
@@ -73,6 +74,8 @@ In **`assets/shows.js`**, section 3 `INSTAGRAM`. Every Instagram link and button
 ### Add a setlist
 Edit **`assets/setlists.js`**. Copy an existing `{ ... },` block and change it. The instructions at the top of the file cover the format:
 - `date`: `"YYYY-MM-DD"`, or `"YYYY-MM"` if only the month is known.
+- `sets: []` for a show with no setlist; it appears as "Setlist not available".
+- `unconfirmed: true`: optional. Shows an "Unconfirmed setlist" label because the setlist hasn't been approved by the band's singer yet. Delete the line once it's approved.
 - `recording`: optional Archive.org link. The show gets a "Recording" badge and a **Listen to this show** player.
 - In song lines:
   - a `>` at the end means a segue. **No `>` means a hard stop.** Copy the band's segue marks exactly; never add or remove arrows to make a setlist "flow".
@@ -149,9 +152,10 @@ Follow these rules when you help update this site.
 - **No invented quotes or testimonials.** An earlier draft had a made-up "community" quote and it was deliberately removed. Add press quotes only if they're real and attributed.
 - **Scrolling banner songs** on the landing page come from a real setlist (Bowery Palace, 11/28/2026).
 - **Setlist notes:**
-  - Singer names for B, M, T and K aren't filled in yet. Vocal credits exist so far for 10/17/26 (Sultan Room Rooftop) and 7/18/24 (Sleepwalk).
+  - Singer names for B, M, T and K aren't filled in yet (C = Cam, ALL = everyone). Vocal credits exist so far for 10/17/26 (Sultan Room Rooftop) and 7/18/24 (Sleepwalk).
   - The Sleepwalk setlist doc is titled "7/18" but its heading says "7/16"; it's stored as 2024-07-18.
-  - Skinny Dennis (10/31/23) and Ponyboy (6/11/23) have no neighborhood filled in.
+  - Skinny Dennis has no neighborhood filled in. The band's first show was Skinny Dennis on 10/3/22; its setlist, plus 11/20/22 (Skinny Dennis) and 1/15/23 (The Sultan Room), came from the band's Google Docs via a Gemini lookup. Singer initials there were mapped BM→B and MA→M; Cam is `C`, and `ALL` means everyone sang. Uncertain singers are written as notes ("sung by M or T") rather than badges. The Skinny Dennis setlist is from 10/31/23.
+  - **Source of truth:** setlist photos/screenshots the band posted or shared are the singer-approved final versions. Google Docs and the Google Sheet were generated with Gemini and may contain mistakes; anything taken only from them is marked `unconfirmed: true` (10/3/22, 11/20/22, 1/15/23, 1/4/25, 2/19/26, 2/21/26, 10/24/26, 10/31/26). Never let them overwrite an approved setlist.
   - Where an Archive.org track list and the band's own posted setlist disagree, the band's setlist wins (for example, 6/7/25 and 8/21/25).
   - For the **6/14/26 (Le) Poisson Rouge** show, "With High Time" lists what the band played with High Time, from High Time's marked-up setlist.
   - Set breaks for the Archive.org shows were inferred from the "Tuning" and "Encore Break" tracks.

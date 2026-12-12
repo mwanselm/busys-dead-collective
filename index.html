@@ -205,6 +205,8 @@
     .marquee-wrap { overflow: hidden; padding: 14px 0 24px; margin: -14px 0 -24px; }
 
     .marquee {
+      display: block;
+      text-decoration: none;
       background: linear-gradient(90deg, var(--brand-purple), var(--brand-pink));
       color: #0f1115;
       overflow: hidden;
@@ -218,6 +220,9 @@
     .marquee-track { display: inline-flex; animation: scroll 38s linear infinite; }
     .marquee span { font-family: var(--display); font-size: 1.05rem; text-transform: uppercase; padding: 0 22px; }
     .marquee span::after { content: "✦"; padding-left: 44px; color: #fff; }
+    .marquee span b { color: #fff; font-weight: 400; }
+    a.marquee:hover { text-decoration: none; filter: brightness(1.06); }
+    a.marquee:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
 
     @keyframes scroll { to { transform: translateX(-50%); } }
 
@@ -402,9 +407,9 @@
   </header>
 
   <div class="marquee-wrap">
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" id="marquee-track"></div>
-    </div>
+    <a class="marquee" id="marquee" href="#shows">
+      <div class="marquee-track" id="marquee-track" aria-hidden="true"></div>
+    </a>
   </div>
 
   <main class="wrap">
@@ -451,10 +456,39 @@
     (function () {
       document.querySelectorAll("[data-ig]").forEach(el => el.href = INSTAGRAM);
 
-      /* Scrolling banner: venues we play (list lives in assets/shows.js) */
-      const names = BDC.venues().map(v => "<span>" + BDC.esc(v) + "</span>").join("");
-      document.getElementById("marquee-track").innerHTML = names + names;
       const upcoming = BDC.upcoming();
+
+      /* Scrolling banner: the next show (falls back to venue names when nothing is booked) */
+      (function () {
+        const banner = document.getElementById("marquee"), track = document.getElementById("marquee-track");
+        let item, label;
+        const next = upcoming[0];
+        if (next) {
+          const [y, m, d] = next.date.split("-").map(Number);
+          const day = new Date(y, m - 1, d), today = new Date(); today.setHours(0, 0, 0, 0);
+          const diff = Math.round((day - today) / 86400000);
+          const lead = diff === 0 ? "Tonight" : diff === 1 ? "Tomorrow" : "Next show";
+          const when = day.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+          const status = (next.status || "").toLowerCase();
+          const bits = [when, next.venue, next.city, next.note,
+                        status === "sold out" ? "Sold out" : status === "free" ? "Free show" : next.tickets ? "Tickets on sale" : ""].filter(Boolean);
+          label = lead + ": " + bits.join(", ");
+          item = "<span><b>" + BDC.esc(lead) + ":</b> " + bits.map(BDC.esc).join(" &middot; ") + "</span>";
+          if (next.tickets && status !== "sold out") { banner.href = next.tickets; banner.target = "_blank"; banner.rel = "noopener"; }
+        } else {
+          const names = BDC.venues();
+          label = "Venues we've played: " + names.join(", ");
+          item = names.map(v => "<span>" + BDC.esc(v) + "</span>").join("");
+        }
+        banner.setAttribute("aria-label", label);
+        // Repeat until one half is wider than the screen, then double it for a seamless loop.
+        track.innerHTML = item;
+        const one = track.scrollWidth || 1;
+        const copies = Math.max(1, Math.ceil((window.innerWidth + 200) / one));
+        const half = item.repeat(copies);
+        track.innerHTML = half + half;
+        track.style.animationDuration = Math.max(18, (one * copies) / 70) + "s";  // about 70px per second
+      })();
       document.getElementById("upcoming").innerHTML = BDC.render(upcoming, false);
       document.getElementById("no-shows").hidden = upcoming.length > 0;
 

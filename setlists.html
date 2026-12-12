@@ -251,6 +251,8 @@
     .show-title strong { display: block; font-size: 1.08rem; line-height: 1.3; }
     .show-title .where { color: var(--muted); font-size: 0.9rem; }
     .show-title .event { color: var(--brand-gold); font-size: 0.84rem; display: block; }
+    .unconf { display: inline-block; margin-top: 3px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #F5A25D; border: 1px solid rgba(245, 162, 93, 0.55); border-radius: 999px; padding: 1px 8px; }
+    .unconf-note { margin-top: 12px; font-size: 0.85rem; color: #F5A25D; }
     .show-title .hits { display: block; margin-top: 2px; font-size: 0.8rem; font-weight: 700; color: var(--brand-pink); }
 
     .show-meta { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
@@ -691,17 +693,19 @@
               '<div class="date">' + (p.dow ? '<div class="dow">' + p.dow + "</div>" : "") + '<div class="md">' + p.md + '</div><div class="yr">' + p.y + "</div></div>" +
               '<div class="show-title"><strong>' + esc(sh.venue) + '</strong><span class="where">' + esc(sh.city || "") + "</span>" +
                 (sh.event ? '<span class="event">' + esc(sh.event) + "</span>" : "") +
+                (sh.unconfirmed ? '<span class="unconf" title="Not yet approved by the band">Unconfirmed setlist</span>' : "") +
                 (q && hits ? '<span class="hits">' + hits + (hits === 1 ? " match" : " matches") + "</span>" : "") +
               "</div>" +
-              '<div class="show-meta">' + (sh.recording ? '<span class="rec-badge" title="Recording available">&#9654;<span class="t"> Recording</span></span>' : "") + '<span class="n">' + songCount + ' songs</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>' +
+              '<div class="show-meta">' + (sh.recording ? '<span class="rec-badge" title="Recording available">&#9654;<span class="t"> Recording</span></span>' : "") + '<span class="n">' + (songCount ? songCount + ' songs' : 'No setlist') + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>' +
             "</button>" +
             '<div class="show-body">' +
               (sh.notes ? '<p class="show-notes">' + esc(sh.notes) + "</p>" : "") +
+              (sh.unconfirmed && sh.sets.length ? '<p class="unconf-note">Unconfirmed: this setlist hasn\'t been approved by the band yet and may have mistakes.</p>' : "") +
               (sh.recording ? listenHtml(sh) : "") +
               (sh.vox.length
                 ? '<div class="vox-key"><span>Vocals:</span>' + sh.vox.map(k => '<span class="k">' + voxChip(k) + (voxName(k) ? esc(voxName(k)) : "") + "</span>").join("") + "</div>"
                 : '<p class="vox-none">No vocal credits for this show yet.</p>') +
-              '<div class="sets">' + setsHtml + "</div>" +
+              (sh.sets.length ? '<div class="sets">' + setsHtml + "</div>" : '<p class="show-notes">Setlist not available.</p>') +
               '<div class="show-foot"><button class="copy-link" type="button" data-copy="' + esc(sh.id) + '">Copy link to this setlist</button></div>' +
             "</div></li>";
         }).join("");
