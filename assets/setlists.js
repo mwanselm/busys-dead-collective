@@ -18,6 +18,9 @@
      ]
    },
 
+   A show with no setlist: use  sets: []  and the page shows
+   "Setlist not available" for that date.
+
    How to write a song line:
      "Scarlet Begonias >"              a ">" at the end means it segued into the next song
      "Playing in the Band [inverted]"  anything in [square brackets] is a note
@@ -41,7 +44,9 @@ const SINGERS = {
   B: "",
   M: "",
   T: "",
-  K: ""
+  K: "",
+  C: "Cam",
+  ALL: "Everyone"
 };
 
 
@@ -868,6 +873,85 @@ const SETLISTS = [
       ]},
       { name: "Encore", songs: [
         "Ripple"
+      ]}
+    ]
+  },
+  {
+    date: "2022-11-20",
+    venue: "Skinny Dennis",
+    city: "",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set", songs: [
+        "Jack Straw {M}",
+        "They Love Each Other {M}",
+        "Cats Under the Stars {B}",
+        "Loser {B}",
+        "Help on the Way >",
+        "Slipknot!",
+        "Truckin' {M}",
+        "Not Fade Away {ALL}",
+        "Truckin'",
+        "Estimated Prophet [sung by M or Cam]",
+        "Might as Well"
+      ]}
+    ]
+  },
+  {
+    date: "2022-10-03",
+    venue: "Skinny Dennis",
+    city: "",
+    event: "",
+    notes: "The band's first show.",
+    recording: "",
+    sets: [
+      { name: "Set", songs: [
+        "Space [D minor jam] >",
+        "Shakedown Street {B} >",
+        "Bertha >",
+        "Scarlet Begonias {M} >",
+        "Feel Like a Stranger {B}",
+        "Tennessee Jed {B}",
+        "China Cat Sunflower {T} >",
+        "I Know You Rider {B,M,T}",
+        "Brown-Eyed Women {B} >",
+        "Franklin's Tower [sung by M or T]"
+      ]},
+      { name: "Encore", songs: [
+        "Candyman {B}"
+      ]}
+    ]
+  },
+  {
+    date: "2023-01-15",
+    venue: "The Sultan Room",
+    city: "Bushwick, Brooklyn",
+    event: "",
+    notes: "",
+    recording: "",
+    sets: [
+      { name: "Set", songs: [
+        "Hell in a Bucket {K}",
+        "The Greatest Story Ever Told {M}",
+        "China Cat Sunflower {B}",
+        "New Minglewood Blues {M}",
+        "Viola Lee Blues {ALL}",
+        "Eyes of the World [with sax] {B}",
+        "Catfish John [with sax] {B}",
+        "Expressway to Your Heart [with sax]",
+        "Cassidy [with sax; sung by Cam and/or M]",
+        "Samson and Delilah {M}",
+        "Row Jimmy {B}",
+        "That's What Love Will Make You Do [sung by B or M]",
+        "Playing in the Band {M} >",
+        "Deal {B} >",
+        "Goin' Down the Road Feeling Bad {ALL}"
+      ]},
+      { name: "Encore", songs: [
+        "The Music Never Stopped",
+        "Shakedown Street"
       ]}
     ]
   }
