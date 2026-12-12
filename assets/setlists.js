@@ -11,6 +11,8 @@
      event: "Optional event name",
      notes: "Optional note about the night",
      recording: "Optional Archive.org link, e.g. https://archive.org/details/...",
+     unconfirmed: true,   (optional) shows an "Unconfirmed" label: the setlist hasn't
+                          been approved by the band yet. Delete the line once it is.
      sets: [
        { name: "Set 1", songs: [ "Song", "Song >", "Song" ] },
        { name: "Set 2", songs: [ ... ] },
@@ -719,6 +721,7 @@ const SETLISTS = [
     event: "Private event",
     notes: "",
     recording: "",
+    unconfirmed: true,
     sets: [
       { name: "Set 1", songs: [
         "Ripple",
@@ -753,6 +756,7 @@ const SETLISTS = [
     event: "",
     notes: "",
     recording: "",
+    unconfirmed: true,
     sets: [
       { name: "Set 1", songs: [
         "How Sweet It Is",
@@ -785,6 +789,7 @@ const SETLISTS = [
     event: "Private event",
     notes: "A wedding celebration: one long set.",
     recording: "",
+    unconfirmed: true,
     sets: [
       { name: "Set", songs: [
         "The Golden Road (To Unlimited Devotion)",
@@ -817,6 +822,7 @@ const SETLISTS = [
     event: "",
     notes: "",
     recording: "",
+    unconfirmed: true,
     sets: [
       { name: "Set 1", songs: [
         "Mystery Train",
@@ -848,6 +854,7 @@ const SETLISTS = [
     event: "Private event",
     notes: "",
     recording: "",
+    unconfirmed: true,
     sets: [
       { name: "Set 1", songs: [
         "Bertha",
@@ -883,6 +890,7 @@ const SETLISTS = [
     event: "",
     notes: "",
     recording: "",
+    unconfirmed: true,
     sets: [
       { name: "Set", songs: [
         "Jack Straw {M}",
@@ -906,6 +914,7 @@ const SETLISTS = [
     event: "",
     notes: "The band's first show.",
     recording: "",
+    unconfirmed: true,
     sets: [
       { name: "Set", songs: [
         "Space [D minor jam] >",
@@ -931,6 +940,7 @@ const SETLISTS = [
     event: "",
     notes: "",
     recording: "",
+    unconfirmed: true,
     sets: [
       { name: "Set", songs: [
         "Hell in a Bucket {K}",
