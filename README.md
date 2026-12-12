@@ -90,6 +90,7 @@ Edit **`assets/setlists.js`**. Copy an existing `{ ... },` block and change it. 
 - `date`: `"YYYY-MM-DD"`, or `"YYYY-MM"` if only the month is known.
 - `sets: []` for a show with no setlist; it appears as "Setlist not available".
 - `unconfirmed: true`: optional. Shows an "Unconfirmed setlist" label because the setlist hasn't been approved by the band's singer yet. Delete the line once it's approved.
+- `lineup: [...]` and `guests: [...]`: optional. Who played, shown as "Lineup" chips inside the show (guests appear as "with ..."). Names are searchable. Instruments come from the `MUSICIANS` list in setlists.js (confirmed by Mark, Dec 2026); add new people there. `singers: { K: "Kara" }` on a show says who an initial means that night. "K" varies: Kevin Uehlinger when Tyson isn't playing, Kara Cavanaugh at 10/17/26. Lineups for shows with only 1–3 names in the "BDC Gig Lineups" sheet were left off because that sheet tracks who each doc was shared with, not who played.
 - `recording`: optional Archive.org link. The show gets a "Recording" badge and a **Listen to this show** player.
 - In song lines:
   - a `>` at the end means a segue. **No `>` means a hard stop.** Copy the band's segue marks exactly; never add or remove arrows to make a setlist "flow".

@@ -253,6 +253,13 @@
     .show-title .where { color: var(--muted); font-size: 0.9rem; }
     .show-title .event { color: var(--brand-gold); font-size: 0.84rem; display: block; }
     .unconf { display: table; margin-top: 4px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #F5A25D; border: 1px solid rgba(245, 162, 93, 0.55); border-radius: 999px; padding: 1px 8px; }
+    .lineup { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin-top: 12px; font-size: 0.88rem; color: var(--muted); }
+    .lineup > span:first-child { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-purple-light, #A491F2); margin-right: 2px; }
+    .lineup .who { color: var(--text); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; }
+    .lineup .who.guest { border-style: dashed; }
+    .lineup .of { color: var(--muted); }
+    .lineup .plays { color: var(--muted); font-size: 0.8rem; margin-left: 2px; }
+    .lineup .plays::before { content: "· "; }
     .unconf-note { margin-top: 12px; font-size: 0.85rem; color: #F5A25D; }
     .show-title .hits { display: block; margin-top: 2px; font-size: 0.8rem; font-weight: 700; color: var(--brand-pink); }
 
@@ -630,7 +637,7 @@
         videos.forEach(v => (v.songs || []).forEach(t => { const k = norm(t); if (!songVids.has(k)) songVids.set(k, []); songVids.get(k).push(v); }));
         return {
           ...s, vox, id: "show-" + s.date + (s.venue ? "-" + norm(s.venue).replace(/ /g, "-") : ""), dt, sets, songs, videos, songVids,
-          haystack: norm([s.venue, s.city, s.event, s.notes, s.date, dt.y, videos.length ? "video videos youtube" : "", videos.map(v => v.title).join(" ")].join(" "))
+          haystack: norm([s.venue, s.city, s.event, s.notes, s.date, dt.y, (s.lineup || []).join(" "), (s.guests || []).join(" "), videos.length ? "video videos youtube" : "", videos.map(v => v.title).join(" ")].join(" "))
         };
       });
 
@@ -659,8 +666,13 @@
       const allVox = [...new Set(Object.keys(SINGER_NAMES).map(k => k.toUpperCase()).concat(shows.flatMap(s => s.vox)))];
       const VOX_COLORS = ["#A491F2", "#F87784", "#BFB945", "#5FD4C4", "#F5A25D", "#8FB8FF", "#E58BE0", "#9BD67A"];
       const voxColor = k => VOX_COLORS[Math.max(0, allVox.indexOf(k)) % VOX_COLORS.length];
-      const voxName = k => { const n = SINGER_NAMES[k] || SINGER_NAMES[k.toLowerCase()]; return n && String(n).trim() ? String(n).trim() : ""; };
-      const voxChip = k => '<span class="vox" style="--vc:' + voxColor(k) + '" title="' + esc(voxName(k) || k) + '">' + esc(k) + "</span>";
+      // A show can say who an initial means that night: singers: { K: "Kara" }
+      const voxName = (k, sh) => {
+        const local = sh && sh.singers && typeof sh.singers === "object" ? (sh.singers[k] || sh.singers[k.toLowerCase()]) : "";
+        const n = local || SINGER_NAMES[k] || SINGER_NAMES[k.toLowerCase()];
+        return n && String(n).trim() ? String(n).trim() : "";
+      };
+      const voxChip = (k, sh) => '<span class="vox" style="--vc:' + voxColor(k) + '" title="' + esc(voxName(k, sh) || k) + '">' + esc(k) + "</span>";
 
       /* ---------- Formatting ---------- */
       function dateParts(sh) {
@@ -722,6 +734,20 @@
             : (id ? '<button class="play-btn" type="button" data-play="' + esc(sh.id) + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Listen to this show</button>' : "")) +
           '<span class="src">Full show recording on <a href="' + esc(sh.recording) + '" target="_blank" rel="noopener">Archive.org</a></span>' +
           "</div>";
+      }
+
+      /* ---------- Lineup ---------- */
+      function lineupHtml(sh) {
+        const band = (sh.lineup || []).filter(Boolean), guests = (sh.guests || []).filter(Boolean);
+        if (!band.length && !guests.length) return "";
+        const M = typeof MUSICIANS !== "undefined" && MUSICIANS ? MUSICIANS : {};
+        const who = (n, guest) => {
+          const m = M[n] || {};
+          return '<span class="who' + (guest ? " guest" : "") + '">' + (guest ? "with " : "") + esc(n) +
+            (m.of ? ' <span class="of">of ' + esc(m.of) + "</span>" : "") +
+            (m.plays ? ' <span class="plays">' + esc(m.plays) + "</span>" : "") + "</span>";
+        };
+        return '<div class="lineup"><span>Lineup</span>' + band.map(n => who(n, false)).join("") + guests.map(n => who(n, true)).join("") + "</div>";
       }
 
       /* ---------- Videos (YouTube) ---------- */
@@ -813,7 +839,7 @@
                 ? '<a class="song-link' + (isMatch ? " match" : "") + '" href="?q=' + encodeURIComponent(it.title) + '" data-song="' + esc(it.title) + '">' + esc(it.title) + "</a>"
                 : '<span class="song-link">' + esc(it.title) + "</span>";
               return '<li class="song' + (jamLine ? " jam-line" : "") + '"><span>' + title +
-                (it.singers.length ? '<span class="vox-group">' + it.singers.map(voxChip).join("") + "</span>" : "") +
+                (it.singers.length ? '<span class="vox-group">' + it.singers.map(k => voxChip(k, sh)).join("") + "</span>" : "") +
                 (it.note ? (jamNote ? ' <span class="jam-note">' + esc(it.note) + "</span>" : ' <span class="song-note">(' + esc(it.note) + ")</span>") : "") +
                 (sh.songVids.has(it.key) ? sh.songVids.get(it.key).slice(0, 1).map(v =>
                   '<button class="song-vid" type="button" data-watch="' + esc(v.id) + '" data-in="' + esc(sh.id) + '" title="Watch ' + esc(it.title) + ' on video" aria-label="Watch ' + esc(it.title) + ' on video">' + PLAY + "</button>").join("") : "") +
@@ -838,11 +864,12 @@
             "</button>" +
             '<div class="show-body">' +
               (sh.notes ? '<p class="show-notes">' + esc(sh.notes) + "</p>" : "") +
+              lineupHtml(sh) +
               (sh.unconfirmed && sh.sets.length ? '<p class="unconf-note">Unconfirmed: this setlist hasn\'t been approved by the band yet and may have mistakes.</p>' : "") +
               (sh.recording ? listenHtml(sh) : "") +
               (sh.videos.length ? watchHtml(sh) : "") +
               (sh.vox.length
-                ? '<div class="vox-key"><span>Vocals:</span>' + sh.vox.map(k => '<span class="k">' + voxChip(k) + (voxName(k) ? esc(voxName(k)) : "") + "</span>").join("") + "</div>"
+                ? '<div class="vox-key"><span>Vocals:</span>' + sh.vox.map(k => '<span class="k">' + voxChip(k, sh) + (voxName(k, sh) ? esc(voxName(k, sh)) : "") + "</span>").join("") + "</div>"
                 : '<p class="vox-none">No vocal credits for this show yet.</p>') +
               (sh.sets.length ? '<div class="sets">' + setsHtml + "</div>" : '<p class="show-notes">Setlist not available.</p>') +
               '<div class="show-foot"><button class="copy-link" type="button" data-copy="' + esc(sh.id) + '">Copy link to this setlist</button></div>' +
