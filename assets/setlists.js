@@ -512,6 +512,8 @@ const SETLISTS = [
     venue: "The Sultan Room",
     city: "Bushwick, Brooklyn",
     lineup: ["Brian \"Busy\" McQuade", "Mark Anselm", "Tyson Lewis", "Brian Stollery"],
+    guests: ["Kara Cavanaugh"],
+    singers: { K: "Kara" },
     event: "Annual Dead Night",
     notes: "With DJ Eat Records.",
     recording: "https://archive.org/details/Busys-Dead-Collective-1-11-25",

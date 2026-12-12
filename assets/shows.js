@@ -168,17 +168,33 @@ const BDC = (function () {
 
   // A video card: a thumbnail that turns into the player when clicked (fast pages, no YouTube until you press play).
   // opts.setlist = "setlists.html" adds a link to the show's setlist; opts.compact drops the date line.
+  // Cards always start as a thumbnail; nothing plays until someone presses play.
+  const metaOf = v => [niceDate(v.date), v.venue].filter(Boolean).join(" · ");
+  function thumb(v) {
+    const meta = metaOf(v);
+    return '<button class="vid-thumb" type="button" data-yt="' + esc(v.id) + '" aria-label="Play video: ' + esc(v.title) + (meta ? ", " + esc(meta) : "") + '">' +
+      '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />' +
+      '<span class="vid-play">' + PLAY + "</span>" +
+      (v.set ? '<span class="vid-tag">Full set</span>' : "") +
+      (v.length ? '<span class="vid-len">' + esc(v.length) + "</span>" : "") + "</button>";
+  }
+
+  // Stop every playing video inside root (default: the whole page) by putting its thumbnail back.
+  function stopVideos(root, exceptId) {
+    (root || document).querySelectorAll(".vid-frame iframe").forEach(f => {
+      const card = f.closest(".vid"), id = card && card.dataset.vid;
+      if (!id || id === exceptId) return;
+      const v = vids().find(x => x.id === id);
+      if (v) f.outerHTML = thumb(v);
+    });
+  }
+
   function videoCard(v, opts) {
     opts = opts || {};
     styles();
-    const meta = [niceDate(v.date), v.venue].filter(Boolean).join(" · ");
+    const meta = metaOf(v);
     return '<figure class="vid" data-vid="' + esc(v.id) + '">' +
-      '<div class="vid-frame">' + (opts.playing ? embed(v) :
-        '<button class="vid-thumb" type="button" data-yt="' + esc(v.id) + '" aria-label="Play video: ' + esc(v.title) + (meta ? ", " + esc(meta) : "") + '">' +
-        '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />' +
-        '<span class="vid-play">' + PLAY + "</span>" +
-        (v.set ? '<span class="vid-tag">Full set</span>' : "") +
-        (v.length ? '<span class="vid-len">' + esc(v.length) + "</span>" : "") + "</button>") +
+      '<div class="vid-frame">' + thumb(v) +
       "</div><figcaption><strong>" + esc(v.title) + "</strong>" +
       (!opts.compact && meta ? '<span class="vid-meta">' + esc(meta) + "</span>" : "") +
       ((opts.setlist && v.date) || v.by ? '<span class="vid-meta">' +
@@ -216,6 +232,7 @@ const BDC = (function () {
       if (!b) return;
       const v = vids().find(x => x.id === b.dataset.yt);
       if (!v) return;
+      stopVideos();            // only one video plays at a time
       b.outerHTML = embed(v);
       document.dispatchEvent(new CustomEvent("bdc:play", { detail: v.id }));
     });
@@ -227,6 +244,7 @@ const BDC = (function () {
     /* Videos marked featured (in the order listed), or the first four if none are */
     featured: () => { const all = vids(); const f = all.filter(v => v.featured); return f.length ? f : all.slice(0, 4); },
     videoCard,
+    stopVideos,
     videoShowId: showId,
     upcoming: () => SHOWS.filter(s => parse(s.date) >= today).sort((a, b) => a.date.localeCompare(b.date)),
     past: n => SHOWS.filter(s => parse(s.date) < today).sort((a, b) => b.date.localeCompare(a.date)).slice(0, n || 99),
