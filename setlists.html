@@ -201,13 +201,7 @@
     .song-card .dates a { font-size: 0.82rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: rgba(15, 17, 21, 0.55); color: var(--text); }
     .song-card .dates a:hover { background: var(--brand-purple); text-decoration: none; }
 
-    /* Most played */
-    .most-played { margin: 6px 0 22px; }
-    .most-played h2, .results-head { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-    .song-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .song-chip { font-size: 0.88rem; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
-    .song-chip:hover { border-color: var(--brand-purple-light); }
-    .song-chip em { font-style: normal; color: var(--brand-pink); font-weight: 800; margin-left: 6px; }
+    .results-head { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 
     /* Show cards */
     .shows { list-style: none; display: grid; gap: 12px; }
@@ -447,7 +441,6 @@
       .kbd { display: none; }
       #q { padding-right: 70px; }
       .song-card { grid-template-columns: 1fr; }
-      .song-chip:nth-child(n+7) { display: none; }
       .song-card .count { grid-row: auto; text-align: left; display: flex; align-items: baseline; gap: 8px; }
     }
 
@@ -509,14 +502,9 @@
       <button class="sort-btn" id="sort" type="button">Sort: <span>Newest first</span></button>
     </div>
 
-    <section class="most-played" id="most-played" aria-labelledby="mp-title">
-      <h2 id="mp-title">Most played</h2>
-      <div class="song-chips" id="mp"></div>
-    </section>
-
     <div class="spotlight" id="spotlight" aria-live="polite"></div>
 
-    <p class="results-head" id="results-head" aria-live="polite"></p>
+    <h2 class="results-head" id="results-head" aria-live="polite"></h2>
     <ul class="shows" id="shows"></ul>
     <div class="empty" id="empty" hidden>
       <strong>No setlists match that.</strong>
@@ -725,14 +713,6 @@
       $("years").innerHTML = ['<button class="chip" type="button" data-year="all">All years</button>']
         .concat(years.map(y => '<button class="chip" type="button" data-year="' + y + '">' + y + "</button>")).join("");
 
-      const top = [...songIndex.values()].sort((a, b) => b.shows.length - a.shows.length || a.title.localeCompare(b.title))
-        .filter(e => e.shows.length > 1).slice(0, 12);
-      if (top.length) {
-        $("mp").innerHTML = top.map(e => '<button class="song-chip" type="button" data-song="' + esc(e.title) + '">' + esc(e.title) + "<em>" + e.shows.length + "</em></button>").join("");
-      } else {
-        $("most-played").hidden = true;
-      }
-
       /* ---------- Recordings (Archive.org) ---------- */
       function archiveId(url) {
         const m = String(url).match(/archive\.org\/(?:details|embed)\/([^/?#&]+)/);
@@ -827,8 +807,6 @@
         if (matchedSongs.length > 3) {
           $("spotlight").innerHTML += '<p class="results-head" style="margin:0">+ ' + (matchedSongs.length - 3) + " more matching songs below</p>";
         }
-
-        $("most-played").hidden = !!q || !top.length;
 
         // Results header
         const n = list.length;
