@@ -9,7 +9,9 @@
   <meta name="description" content="Busy's Dead Collective — Brooklyn's Grateful Dead and Jerry Garcia Band collective. Sold out Union Pool and The Sultan Room. Booking, live video, and technical rider." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Busy's Dead Collective | Press Kit" />
-  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta property="og:image" content="https://mwanselm.github.io/busys-dead-collective/assets/og-image.jpg" />
+  <meta property="og:url" content="https://mwanselm.github.io/busys-dead-collective/epk.html" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:description" content="Brooklyn's Grateful Dead and JGB collective. Sold out Union Pool and The Sultan Room." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <style>
@@ -359,7 +361,8 @@
       justify-content: start;
     }
     .reel-card figcaption { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
-    .reel-card .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
+    .reel-frame { display: block; width: 100%; height: 620px; border: 0; border-radius: 10px; background: #fff; }
+    .reel-open { white-space: nowrap; }
     .reel-fallback {
       display: block;
       background: var(--surface);
@@ -385,6 +388,8 @@
     /* Technical Rider */
     .rider-intro { color: var(--muted); max-width: 660px; margin-bottom: 24px; }
     .rider-block { margin-top: 32px; }
+    .swipe-hint { display: none; }
+    @media (max-width: 700px) { .swipe-hint { display: block; } }
     .rider-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
 
     dl.rider-facts {
@@ -558,6 +563,10 @@
             <li>Sleepwalk</li>
             <li>Bar Freda</li>
             <li>The Keep</li>
+            <li>The Cobra Club</li>
+            <li>Sugar Mouse</li>
+            <li>Home Sweet Home</li>
+            <li>Berlin</li>
           </ul>
         </div>
 
@@ -581,6 +590,7 @@
       <div class="recent" id="recent-wrap" hidden>
         <h3>Recent Shows</h3>
         <ul class="shows" id="recent"></ul>
+        <p style="margin-top: 12px;"><a href="setlists.html">See every setlist and recording &rarr;</a></p>
       </div>
     </section>
 
@@ -602,7 +612,7 @@
       <div class="card booking" style="border-color: rgba(248, 119, 132, 0.45);">
         <div>
           <h2 style="margin-bottom: 6px;">Booking</h2>
-          <p><strong>Brian McQuade</strong> &mdash; <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry">busymcquade@gmail.com</a> &mdash; <a href="tel:+19177968123">917-796-8123</a></p>
+          <p><strong>Brian McQuade</strong> &mdash; <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry" style="white-space: nowrap;">busymcquade@gmail.com</a> &mdash; <a href="tel:+19177968123" style="white-space: nowrap;">917-796-8123</a></p>
           <p style="margin-top: 6px;">Send the date, room, and how much time you have. We can do a full multi-set night, a single set, or an acoustic set.</p>
         </div>
         <a href="mailto:busymcquade@gmail.com?subject=Booking%20Inquiry" class="btn btn-primary">Email for Dates</a>
@@ -738,6 +748,7 @@
 
       <div class="rider-block">
         <h3>Input List</h3>
+        <p class="rider-note swipe-hint">Swipe the table sideways to see every column.</p>
         <div class="table-scroll">
           <table class="rider-table input-table">
             <caption class="visually-hidden">Input list by channel</caption>
@@ -766,6 +777,7 @@
 
       <div class="rider-block">
         <h3>Monitor Mixes</h3>
+        <p class="rider-note swipe-hint">Swipe the table sideways to see every column.</p>
         <p class="rider-note"><strong>Primary</strong> = main focus &bull; Medium = clearly present &bull; Low = just audible &bull; &mdash; = none &bull; K/S = kick and snare only. Starting points; we'll fine-tune at soundcheck.</p>
         <div class="table-scroll">
           <table class="rider-table mix-table">
@@ -823,19 +835,17 @@
       if (!reels.length) return;
       const grid = document.getElementById("reel-grid");
       grid.innerHTML = reels.map(r => {
-        const url = BDC.esc(r.url.trim());
-        return '<figure class="reel-card">' +
-          '<blockquote class="instagram-media" data-instgrm-permalink="' + url + '" data-instgrm-version="14">' +
-          '<a class="reel-fallback" href="' + url + '" target="_blank" rel="noopener">&#9654; Watch on Instagram</a>' +
-          '</blockquote>' +
-          (r.caption ? '<figcaption>' + BDC.esc(r.caption) + '</figcaption>' : '') +
+        const url = r.url.trim();
+        const m = url.match(/instagram\.com\/(?:[^/]+\/)?(reel|p|tv)\/([A-Za-z0-9_-]+)/);
+        const link = '<a class="reel-open" href="' + BDC.esc(url) + '" target="_blank" rel="noopener">Open on Instagram &#8599;</a>';
+        const frame = m
+          ? '<iframe class="reel-frame" src="https://www.instagram.com/' + m[1] + '/' + m[2] + '/embed/" title="' + BDC.esc(r.caption || "Instagram reel") + '" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; picture-in-picture"></iframe>'
+          : '<a class="reel-fallback" href="' + BDC.esc(url) + '" target="_blank" rel="noopener">&#9654; Watch on Instagram</a>';
+        return '<figure class="reel-card">' + frame +
+          '<figcaption>' + (r.caption ? BDC.esc(r.caption) + ' &middot; ' : '') + link + '</figcaption>' +
           '</figure>';
       }).join("");
       document.getElementById("promotion").hidden = false;
-      const s = document.createElement("script");
-      s.async = true;
-      s.src = "https://www.instagram.com/embed.js";
-      document.body.appendChild(s);
     })();
 
     (function () {

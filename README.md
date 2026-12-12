@@ -75,7 +75,7 @@ Edit **`assets/setlists.js`**. Copy an existing `{ ... },` block and change it. 
 - `date`: `"YYYY-MM-DD"`, or `"YYYY-MM"` if only the month is known.
 - `recording`: optional Archive.org link. The show gets a "Recording" badge and a **Listen to this show** player.
 - In song lines:
-  - a `>` at the end means a segue
+  - a `>` at the end means a segue. **No `>` means a hard stop.** Copy the band's segue marks exactly; never add or remove arrows to make a setlist "flow".
   - `[square brackets]` hold a note, like `[inverted]` or `[ending only]`
   - a line starting with `--` is a label inside a set, like `-- Acoustic --`
   - initials in `{curly braces}` say who sang it, like `"Jack Straw {M} >"` or `{M,B}` for two singers. This is optional; shows without initials just don't show vocal credits.
@@ -191,7 +191,7 @@ Save the result at the repo root under the exact same file name.
 
 ## Before / after going live
 
-- [ ] Change `og:image` in both pages from `assets/og-image.jpg` to the full URL. Replace `USERNAME` and `REPO`, for example: `https://mwanselm.github.io/busys-dead-collective/assets/og-image.jpg`. Text and social previews need the absolute URL.
+- [x] Link previews use the full URL `https://mwanselm.github.io/busys-dead-collective/assets/og-image.jpg`. If the site moves to its own domain, update `og:image` and `og:url` in all three pages.
 - [ ] Add YouTube video IDs when you have them.
 - [ ] Add real band photos (none yet). The best candidates from Instagram are:
   - the (Le) Poisson Rouge stage shot (6/14/2026)

@@ -10,7 +10,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Setlists | Busy's Dead Collective" />
   <meta property="og:description" content="Search every Busy's Dead Collective setlist by song, venue, or date." />
-  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta property="og:image" content="https://mwanselm.github.io/busys-dead-collective/assets/og-image.jpg" />
+  <meta property="og:url" content="https://mwanselm.github.io/busys-dead-collective/setlists.html" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,15 +37,13 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      overflow-x: hidden;
-      overflow-x: clip;
     }
 
     a { color: var(--brand-pink); text-decoration: none; }
@@ -70,7 +70,7 @@
     .nav-brand:hover { text-decoration: none; }
     .nav-brand img { width: 34px; height: 34px; }
     .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; font-weight: 600; font-size: 0.95rem; }
-    .nav-links a { color: var(--text); }
+    .nav-links a { color: var(--text); display: inline-block; padding: 10px 2px; }
     .nav-links a[aria-current="page"] { color: var(--brand-pink); }
     .nav-links a.pill { background: var(--brand-pink); color: #0f1115; padding: 7px 14px; border-radius: 999px; }
     .nav-links a.pill:hover { background: #fa94a0; text-decoration: none; }
@@ -91,8 +91,8 @@
       content: "";
       position: absolute;
       z-index: -1;
-      width: 380px;
-      height: 380px;
+      width: min(380px, 80vw);
+      height: min(380px, 80vw);
       left: 0;
       top: -230px;
       border-radius: 50%;
@@ -227,7 +227,7 @@
     .show-head {
       width: 100%;
       display: grid;
-      grid-template-columns: 70px 1fr auto;
+      grid-template-columns: 74px 1fr auto;
       align-items: center;
       gap: 16px;
       padding: 14px 16px;
@@ -245,7 +245,7 @@
     }
 
     .date .dow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; color: var(--brand-purple-light); text-transform: uppercase; }
-    .date .md { font-family: var(--display); font-size: 0.95rem; white-space: nowrap; }
+    .date .md { font-family: var(--display); font-size: 0.82rem; white-space: nowrap; letter-spacing: -0.01em; }
     .date .yr { font-size: 0.7rem; color: var(--muted); }
 
     .show-title strong { display: block; font-size: 1.08rem; line-height: 1.3; }
@@ -271,7 +271,9 @@
     .set li.label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-gold); padding-top: 8px; }
 
     .song-link { display: inline; text-align: left; color: var(--text); border-radius: 4px; line-height: inherit; }
+    a.song-link { text-decoration: none; }
     .song-link:hover { color: var(--brand-pink); text-decoration: underline; text-underline-offset: 3px; }
+    .segue, .vox-group { white-space: nowrap; }
     .song-link.match { background: rgba(248, 119, 132, 0.18); color: #ffd3d8; padding: 0 4px; margin: 0 -4px; }
     .song-note { font-size: 0.8rem; color: var(--muted); font-style: italic; }
 
@@ -365,7 +367,7 @@
     footer img { width: 56px; height: 56px; margin-bottom: 8px; }
 
     @media (max-width: 560px) {
-      .show-head { grid-template-columns: 62px 1fr auto; gap: 12px; padding: 12px; }
+      .show-head { grid-template-columns: 70px 1fr auto; gap: 12px; padding: 12px; }
       .show-meta .n, .show-meta .rec-badge .t { display: none; }
       .kbd { display: none; }
       #q { padding-right: 70px; }
@@ -387,7 +389,7 @@
 
   <nav class="top" aria-label="Main">
     <div class="wrap">
-      <a class="nav-brand" href="index.html"><img src="assets/favicon.png" alt="" width="34" height="34" /><span>Busy's Dead Collective</span></a>
+      <a class="nav-brand" href="index.html" aria-label="Busy's Dead Collective home"><img src="assets/favicon.png" alt="" width="34" height="34" /><span>Busy's Dead Collective</span></a>
       <ul class="nav-links">
         <li><a href="index.html#shows">Shows</a></li>
         <li><a href="setlists.html" aria-current="page">Setlists</a></li>
@@ -406,7 +408,7 @@
       <div class="search-field">
         <label for="q" class="visually-hidden">Search setlists</label>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Search a song, venue, or year…" autocomplete="off" spellcheck="false" />
+        <input id="q" type="search" placeholder="Song, venue, or year…" autocomplete="off" spellcheck="false" />
         <div class="search-actions">
           <span class="kbd" id="kbd" aria-hidden="true">/</span>
           <button id="clear" type="button" hidden>Clear</button>
@@ -461,6 +463,48 @@
       const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
         .replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").replace(/^the /, "").trim();
       const NOT_SONGS = new Set(["jam", "drums", "space"]);
+
+      // Fan shorthand -> full title (matched against the whole search)
+      const ALIASES = {
+        "nfa": "not fade away", "ujb": "uncle johns band", "gdtrfb": "goin down the road feeling bad",
+        "biodtl": "beat it on down the line", "omsn": "one more saturday night", "fotm": "fire on the mountain",
+        "eotw": "eyes of the world", "pitb": "playing in the band", "playin": "playing in the band",
+        "tmns": "music never stopped", "flas": "feel like a stranger", "china rider": "china cat sunflower",
+        "ccs": "china cat sunflower", "ikyr": "i know you rider", "rider": "i know you rider",
+        "hcs": "here comes sunshine", "gset": "greatest story ever told", "tgset": "greatest story ever told",
+        "greatest story": "greatest story ever told", "bew": "brown eyed women", "crs": "cold rain and snow",
+        "jar": "jack a roe", "sugar mags": "sugar magnolia", "estimated": "estimated prophet",
+        "help slip frank": "help on the way", "help slip": "help on the way", "esau": "my brother esau",
+        "lovelight": "turn on your love light", "love light": "turn on your love light",
+        "speedway": "new speedway boogie", "dancin": "dancing in the street", "stranger": "feel like a stranger"
+      };
+      // Single words that mean the same thing
+      const WORDS = { "saint": "st", "n": "and" };
+
+      function queryTerms(raw) {
+        let q = norm(raw);
+        if (ALIASES[q]) q = ALIASES[q];
+        return q.split(" ").filter(Boolean).map(w => WORDS[w] || w);
+      }
+
+      // Typo tolerance: words of 5+ letters can be one letter off ("lighting" finds "lightning")
+      function close(a, b) {
+        if (Math.abs(a.length - b.length) > 1) return false;
+        let i = 0, j = 0, edits = 0;
+        while (i < a.length && j < b.length) {
+          if (a[i] === b[j]) { i++; j++; continue; }
+          if (++edits > 1) return false;
+          if (a.length === b.length && a[i] === b[j + 1] && a[i + 1] === b[j]) { i += 2; j += 2; continue; }  // swapped letters
+          if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+        }
+        return edits + (a.length - i) + (b.length - j) <= 1;
+      }
+
+      function termMatches(key, t) {
+        if (key.includes(t) || key.replace(/ /g, "").includes(t)) return true;
+        if (t.length < 5) return false;
+        return key.split(" ").some(w => close(w, t) || (w.length > t.length && close(w.slice(0, t.length + 1), t)));
+      }
 
       /* ---------- Parse data ---------- */
       function parseLine(raw) {
@@ -571,7 +615,7 @@
         const playing = state.playing.has(sh.id);
         return '<div class="listen">' +
           (playing && id
-            ? '<div class="player"><iframe src="https://archive.org/embed/' + encodeURIComponent(id) + '&playlist=1" title="Recording: ' + esc(longDate(sh)) + ' at ' + esc(sh.venue) + '" allow="autoplay; fullscreen" loading="lazy"></iframe></div>'
+            ? '<div class="player"><iframe src="https://archive.org/embed/' + encodeURIComponent(id) + '?playlist=1" title="Recording: ' + esc(longDate(sh)) + ' at ' + esc(sh.venue) + '" allow="autoplay; fullscreen" loading="lazy"></iframe></div>'
             : (id ? '<button class="play-btn" type="button" data-play="' + esc(sh.id) + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Listen to this show</button>' : "")) +
           '<span class="src">Full show recording on <a href="' + esc(sh.recording) + '" target="_blank" rel="noopener">Archive.org</a></span>' +
           "</div>";
@@ -579,15 +623,15 @@
 
       /* ---------- Render ---------- */
       function songMatches(song, terms) {
-        return terms.length && terms.every(t => song.key.includes(t));
+        return terms.length && terms.every(t => termMatches(song.key, t));
       }
 
       function render() {
-        const terms = norm(state.q).split(" ").filter(Boolean);
+        const terms = queryTerms(state.q);
         const q = terms.join(" ");
 
         // Which songs match the query?
-        const matchedSongs = q ? [...songIndex.values()].filter(e => terms.every(t => e.key.includes(t))) : [];
+        const matchedSongs = q ? [...songIndex.values()].filter(e => terms.every(t => termMatches(e.key, t))) : [];
         matchedSongs.sort((a, b) => (b.key === q) - (a.key === q) || (b.key.startsWith(q)) - (a.key.startsWith(q)) || b.shows.length - a.shows.length);
 
         let list = shows.filter(sh => (state.year === "all" || String(sh.dt.y) === state.year) && (!state.rec || sh.recording));
@@ -632,12 +676,12 @@
               const isMatch = q && songMatches(it, terms);
               const isSong = !NOT_SONGS.has(it.key);
               const title = isSong
-                ? '<button class="song-link' + (isMatch ? " match" : "") + '" type="button" data-song="' + esc(it.title) + '">' + esc(it.title) + "</button>"
+                ? '<a class="song-link' + (isMatch ? " match" : "") + '" href="?q=' + encodeURIComponent(it.title) + '" data-song="' + esc(it.title) + '">' + esc(it.title) + "</a>"
                 : '<span class="song-link">' + esc(it.title) + "</span>";
               return '<li class="song"><span>' + title +
                 (it.singers.length ? '<span class="vox-group">' + it.singers.map(voxChip).join("") + "</span>" : "") +
                 (it.note ? ' <span class="song-note">(' + esc(it.note) + ")</span>" : "") +
-                (it.segue ? ' <span class="segue" aria-label="segues into">&rarr;</span>' : "") + "</span></li>";
+                (it.segue ? '&nbsp;<span class="segue" aria-label="segues into">&rarr;</span>' : "") + "</span></li>";
             }).join("");
             return '<div class="set"><h3>' + esc(set.name) + "</h3><ol>" + items + "</ol></div>";
           }).join("");
@@ -713,7 +757,10 @@
 
       document.addEventListener("click", e => {
         const song = e.target.closest("[data-song]");
-        if (song) { setQuery(song.dataset.song, true); return; }
+        if (song) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let "open in new tab" work
+          e.preventDefault(); setQuery(song.dataset.song, true); return;
+        }
 
         const tog = e.target.closest("[data-toggle]");
         if (tog) {
