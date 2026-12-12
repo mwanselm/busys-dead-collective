@@ -114,6 +114,7 @@
     }
 
     .stats { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; color: var(--muted); font-size: 0.95rem; }
+    #stat-vid { display: inline-block; padding: 12px 0; margin: -12px 0; }
     .stats b { color: var(--text); font-family: var(--display); font-weight: 400; font-size: 1.15rem; margin-right: 4px; }
 
     /* Search */
@@ -251,7 +252,7 @@
     .show-title strong { display: block; font-size: 1.08rem; line-height: 1.3; }
     .show-title .where { color: var(--muted); font-size: 0.9rem; }
     .show-title .event { color: var(--brand-gold); font-size: 0.84rem; display: block; }
-    .unconf { display: inline-block; margin-top: 3px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #F5A25D; border: 1px solid rgba(245, 162, 93, 0.55); border-radius: 999px; padding: 1px 8px; }
+    .unconf { display: table; margin-top: 4px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #F5A25D; border: 1px solid rgba(245, 162, 93, 0.55); border-radius: 999px; padding: 1px 8px; }
     .unconf-note { margin-top: 12px; font-size: 0.85rem; color: #F5A25D; }
     .show-title .hits { display: block; margin-top: 2px; font-size: 0.8rem; font-weight: 700; color: var(--brand-pink); }
 
@@ -308,6 +309,37 @@
     .vox-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
     .vox-key .k { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
     .vox-none { margin-top: 12px; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+    /* Jams: tie-dye switch + teal chord notes */
+    .jam-switch .lbl {
+      background: linear-gradient(90deg, #F5A25D, var(--brand-pink), var(--brand-purple-light), #5FD4C4);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .jam-switch:hover .lbl { filter: brightness(1.2); }
+    .jam-switch .track { border-color: rgba(245, 162, 93, 0.6); }
+    .jam-switch input:checked + .track {
+      background: linear-gradient(90deg, #F5A25D, var(--brand-pink), var(--brand-purple), #5FD4C4);
+      border-color: transparent;
+      box-shadow: 0 0 12px rgba(248, 119, 132, 0.45);
+    }
+    .jam-switch input:checked ~ .lbl { color: transparent; }
+    .jam-note {
+      display: inline-block;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5FD4C4;
+      background: rgba(95, 212, 196, 0.1);
+      border: 1px solid rgba(95, 212, 196, 0.35);
+      border-radius: 6px;
+      padding: 0 6px;
+      margin-left: 4px;
+      vertical-align: 1px;
+      white-space: normal;
+    }
+    li.jam-line .song-link { color: #5FD4C4; font-style: italic; }
+    body:not(.show-jams) .jam-note,
+    body:not(.show-jams) li.jam-line { display: none; }
+
     body:not(.show-vox) .vox-group,
     body:not(.show-vox) .vox-key,
     body:not(.show-vox) .vox-none { display: none; }
@@ -356,6 +388,39 @@
     .player { width: 100%; }
     .player iframe { display: block; width: 100%; height: 320px; border: 0; border-radius: 8px; background: #fff; }
 
+    /* Videos */
+    .vid-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #ff6b5b; border: 1px solid rgba(247, 24, 2, 0.55); border-radius: 999px; padding: 2px 9px;
+    }
+    .vid-badge svg, .cam { width: 14px; height: 14px; flex: none; }
+    .show-meta { gap: 8px; }
+    .watch { margin-top: 14px; }
+    .watch h4 {
+      display: flex; align-items: center; gap: 7px; margin: 0 0 10px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ff6b5b;
+    }
+    .watch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .watch-grid .vid.lit { box-shadow: 0 0 0 2px #F71802, 0 0 24px rgba(247, 24, 2, 0.35); }
+    .song-vid, .set-vid {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 0; cursor: pointer; font: inherit; color: #fff; background: #d81503;
+      vertical-align: 1px;
+    }
+    .song-vid { width: 22px; height: 18px; border-radius: 5px; margin-left: 6px; padding: 0; }
+    .song-vid svg { width: 11px; height: 11px; fill: currentColor; }
+    .song-vid:hover, .set-vid:hover { background: #F71802; }
+    .set-vid { margin-left: 10px; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .set-vid svg { width: 10px; height: 10px; fill: currentColor; }
+    .song-card .vids { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+    .song-card .vids button {
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: inherit; font-size: 0.85rem; font-weight: 700;
+      color: #fff; background: rgba(247, 24, 2, 0.18); border: 1px solid rgba(247, 24, 2, 0.5); border-radius: 999px; padding: 5px 12px;
+    }
+    .song-card .vids button:hover { background: rgba(247, 24, 2, 0.32); }
+    .song-card .vids svg { width: 10px; height: 10px; fill: currentColor; }
+
     .show-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
     .copy-link { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
     .copy-link:hover { color: var(--text); }
@@ -370,7 +435,8 @@
 
     @media (max-width: 560px) {
       .show-head { grid-template-columns: 70px 1fr auto; gap: 12px; padding: 12px; }
-      .show-meta .n, .show-meta .rec-badge .t { display: none; }
+      .show-meta .n, .show-meta .rec-badge .t, .show-meta .vid-badge .t { display: none; }
+      .watch-grid { grid-template-columns: 1fr; }
       .kbd { display: none; }
       #q { padding-right: 70px; }
       .song-card { grid-template-columns: 1fr; }
@@ -421,10 +487,16 @@
     <div class="filters">
       <div id="years" class="filters" style="margin: 0;" role="group" aria-label="Filter by year"></div>
       <button class="chip" id="rec-filter" type="button" aria-pressed="false">&#9654; With recordings</button>
+      <button class="chip" id="vid-filter" type="button" aria-pressed="false"><svg class="cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5z"/></svg>With video</button>
       <label class="switch" id="vox-toggle" hidden>
         <input type="checkbox" id="vox" />
         <span class="track" aria-hidden="true"></span>
         <span class="lbl">Show who sang</span>
+      </label>
+      <label class="switch jam-switch" id="jam-toggle" hidden>
+        <input type="checkbox" id="jams" />
+        <span class="track" aria-hidden="true"></span>
+        <span class="lbl">Show the jams</span>
       </label>
       <span class="spacer"></span>
       <button class="sort-btn" id="sort" type="button">Sort: <span>Newest first</span></button>
@@ -444,7 +516,7 @@
       Try part of a song title, like “scarlet” or “jack straw”, or a venue.
     </div>
 
-    <p class="legend"><span class="segue">&rarr;</span> means the song segued straight into the next one. Click any song to see every time we've played it.</p>
+    <p class="legend"><span class="segue">&rarr;</span> means the song segued straight into the next one. <span class="song-vid" aria-hidden="true" style="cursor:default"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span> means it's on video. Click any song to see every time we've played it.</p>
   </main>
 
   <footer>
@@ -453,7 +525,7 @@
     <p>&copy; 2026 Busy's Dead Collective &bull; Brooklyn, NY</p>
   </footer>
 
-  <!-- Setlists live in assets/setlists.js. Instagram link comes from assets/shows.js. -->
+  <!-- Setlists live in assets/setlists.js. Videos and the Instagram link come from assets/shows.js. -->
   <script src="assets/shows.js"></script>
   <script src="assets/setlists.js"></script>
   <script>
@@ -529,16 +601,36 @@
         return { y: p[0], m: p[1], d: p[2] || null, date: new Date(p[0], p[1] - 1, p[2] || 1) };
       }
 
-      const shows = (typeof SETLISTS !== "undefined" ? SETLISTS : []).map((s, i) => {
+      const ALL_VIDEOS = typeof BDC !== "undefined" && BDC.videos ? BDC.videos() : [];
+      const CAM = '<svg class="cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5z"/></svg>';
+      const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+      const setlistData = typeof SETLISTS !== "undefined" ? SETLISTS : [];
+      // A video belongs to the show with its date (and venue, when two shows share a date)
+      function videosFor(s) {
+        const sameDay = setlistData.filter(x => x.date === s.date).length;
+        return ALL_VIDEOS.filter(v => v.date === s.date && (sameDay < 2 || !v.venue || norm(v.venue) === norm(s.venue)));
+      }
+
+      const shows = setlistData.map((s, i) => {
         const dt = parseDate(s.date);
         const sets = (s.sets || []).map(set => ({ name: set.name, items: (set.songs || []).map(parseLine) }));
         const songs = sets.flatMap(x => x.items).filter(x => x.title);
         const vox = [...new Set(songs.flatMap(x => x.singers))];
         const order = typeof SINGERS !== "undefined" && SINGERS ? Object.keys(SINGERS).map(k => k.toUpperCase()) : [];
         vox.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99) || a.localeCompare(b));
+        // Videos in setlist order: full-set videos by set, clips by where the song falls
+        const where = v => {
+          if (v.set) { const i = sets.findIndex(x => norm(x.name) === norm(v.set)); return (i < 0 ? 99 : i) * 1000 - 1; }
+          let best = 1e6;
+          (v.songs || []).forEach(t => sets.forEach((x, si) => x.items.forEach((it, j) => { if (it.key === norm(t)) best = Math.min(best, si * 1000 + j); })));
+          return best;
+        };
+        const videos = videosFor(s).map((v, i) => ({ v, i, w: where(v) })).sort((a, b) => a.w - b.w || a.i - b.i).map(x => x.v);
+        const songVids = new Map();   // song key -> [video]
+        videos.forEach(v => (v.songs || []).forEach(t => { const k = norm(t); if (!songVids.has(k)) songVids.set(k, []); songVids.get(k).push(v); }));
         return {
-          ...s, vox, id: "show-" + s.date + (s.venue ? "-" + norm(s.venue).replace(/ /g, "-") : ""), dt, sets, songs,
-          haystack: norm([s.venue, s.city, s.event, s.notes, s.date, dt.y].join(" "))
+          ...s, vox, id: "show-" + s.date + (s.venue ? "-" + norm(s.venue).replace(/ /g, "-") : ""), dt, sets, songs, videos, songVids,
+          haystack: norm([s.venue, s.city, s.event, s.notes, s.date, dt.y, videos.length ? "video videos youtube" : "", videos.map(v => v.title).join(" ")].join(" "))
         };
       });
 
@@ -554,6 +646,13 @@
           if (!seen.has(song.key)) { e.shows.push(sh); seen.add(song.key); }
         });
       });
+
+      /* ---------- Jams ---------- */
+      // A jam note = the [note] on a Jam / Drums / Space line, or any note that mentions "jam".
+      function isJamNote(it) {
+        return !!it.note && (NOT_SONGS.has(it.key) || /\bjam\b/i.test(it.note));
+      }
+      const hasJams = shows.some(sh => sh.songs.some(isJamNote));
 
       /* ---------- Singers ---------- */
       const SINGER_NAMES = (typeof SINGERS !== "undefined" && SINGERS) || {};
@@ -580,7 +679,8 @@
 
       /* ---------- State ---------- */
       const params = new URLSearchParams(location.search);
-      const state = { q: params.get("q") || "", year: params.get("year") || "all", rec: params.get("rec") === "1", vox: params.get("vox") === "1", newest: params.get("sort") !== "oldest", open: new Set(), playing: new Set() };
+      const state = { q: params.get("q") || "", year: params.get("year") || "all", rec: params.get("rec") === "1", vid: params.get("video") === "1", vox: params.get("vox") === "1", jams: params.get("jams") === "1", newest: params.get("sort") !== "oldest", open: new Set(), playing: new Set(), playingYt: new Set() };
+      document.addEventListener("bdc:play", e => state.playingYt.add(e.detail));
 
       const $ = id => document.getElementById(id);
       const qEl = $("q");
@@ -592,7 +692,8 @@
       $("stats").innerHTML =
         "<span><b>" + shows.length + "</b>shows</span>" +
         "<span><b>" + totalPlays + "</b>songs played</span>" +
-        "<span><b>" + uniqueSongs + "</b>different songs</span>";
+        "<span><b>" + uniqueSongs + "</b>different songs</span>" +
+        (ALL_VIDEOS.length ? '<span><b>' + ALL_VIDEOS.length + '</b><a href="?video=1" id="stat-vid">videos</a></span>' : "");
 
       const years = [...new Set(shows.map(s => s.dt.y))].sort((a, b) => b - a);
       $("years").innerHTML = ['<button class="chip" type="button" data-year="all">All years</button>']
@@ -623,9 +724,38 @@
           "</div>";
       }
 
+      /* ---------- Videos (YouTube) ---------- */
+      function watchHtml(sh) {
+        return '<div class="watch"><h4>' + CAM + (sh.videos.length === 1 ? "Video" : sh.videos.length + " videos") + '</h4><div class="watch-grid">' +
+          sh.videos.map(v => BDC.videoCard(v, { compact: true, playing: state.playingYt.has(v.id) })).join("") + "</div></div>";
+      }
+
+      // Open a show, start one of its videos and bring it into view
+      function watch(showId, ytId) {
+        openAndScroll(showId, true);
+        const li = document.getElementById(showId);
+        const card = li && li.querySelector('.vid[data-vid="' + CSS.escape(ytId) + '"]');
+        if (!card) return;
+        const thumb = card.querySelector("[data-yt]");
+        if (thumb) thumb.click();
+        li.querySelectorAll(".vid.lit").forEach(x => x.classList.remove("lit"));
+        card.classList.add("lit");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
       /* ---------- Render ---------- */
       function songMatches(song, terms) {
         return terms.length && terms.every(t => termMatches(song.key, t));
+      }
+
+      function spotVideos(e) {
+        const list = [];
+        shows.forEach(sh => (sh.songVids.get(e.key) || []).forEach(v => list.push({ sh, v })));
+        if (!list.length) return "";
+        list.sort((a, b) => b.sh.dt.date - a.sh.dt.date);
+        return '<div class="vids">' + list.map(({ sh, v }) =>
+          '<button type="button" data-watch="' + esc(v.id) + '" data-in="' + esc(sh.id) + '">' + PLAY + "Watch " + esc(longDate(sh)) +
+          (list.filter(x => x.sh === sh).length > 1 && v.by ? " · " + esc(v.by) : "") + "</button>").join("") + "</div>";
       }
 
       function render() {
@@ -636,7 +766,7 @@
         const matchedSongs = q ? [...songIndex.values()].filter(e => terms.every(t => termMatches(e.key, t))) : [];
         matchedSongs.sort((a, b) => (b.key === q) - (a.key === q) || (b.key.startsWith(q)) - (a.key.startsWith(q)) || b.shows.length - a.shows.length);
 
-        let list = shows.filter(sh => (state.year === "all" || String(sh.dt.y) === state.year) && (!state.rec || sh.recording));
+        let list = shows.filter(sh => (state.year === "all" || String(sh.dt.y) === state.year) && (!state.rec || sh.recording) && (!state.vid || sh.videos.length));
         list = list.map(sh => {
           const hits = q ? sh.songs.filter(s => songMatches(s, terms)).length : 0;
           const meta = q ? terms.every(t => sh.haystack.includes(t)) : false;
@@ -652,7 +782,7 @@
             '<div class="count"><b>' + e.shows.length + '</b><span>' + (e.shows.length === 1 ? "show" : "shows") + "</span></div>" +
             '<div class="dates">' + [...e.shows].sort((a, b) => b.dt.date - a.dt.date).map(sh =>
               '<a href="#' + esc(sh.id) + '" data-jump="' + esc(sh.id) + '">' + esc(longDate(sh)) + " &middot; " + esc(sh.venue) + "</a>").join("") + "</div>" +
-            (sorted.length > 1 ? "" : "") + "</article>";
+            spotVideos(e) + "</article>";
         }).join("");
         if (matchedSongs.length > 3) {
           $("spotlight").innerHTML += '<p class="results-head" style="margin:0">+ ' + (matchedSongs.length - 3) + " more matching songs below</p>";
@@ -664,7 +794,7 @@
         const n = list.length;
         $("results-head").textContent = q
           ? n + (n === 1 ? " show" : " shows") + " with “" + state.q.trim() + "”"
-          : (state.year === "all" ? "All shows" : state.year) + (state.rec ? " with recordings" : "") + " · " + n + (n === 1 ? " show" : " shows");
+          : (state.year === "all" ? "All shows" : state.year) + (state.rec ? " with recordings" : "") + (state.vid ? (state.rec ? " and video" : " with video") : "") + " · " + n + (n === 1 ? " show" : " shows");
 
         $("empty").hidden = n > 0;
 
@@ -677,15 +807,22 @@
               if (it.label) return '<li class="label">' + esc(it.label) + "</li>";
               const isMatch = q && songMatches(it, terms);
               const isSong = !NOT_SONGS.has(it.key);
+              const jamNote = isJamNote(it);
+              const jamLine = it.key === "jam" && !!it.note;   // a "Jam" with chord details: only shown with Show jams
               const title = isSong
                 ? '<a class="song-link' + (isMatch ? " match" : "") + '" href="?q=' + encodeURIComponent(it.title) + '" data-song="' + esc(it.title) + '">' + esc(it.title) + "</a>"
                 : '<span class="song-link">' + esc(it.title) + "</span>";
-              return '<li class="song"><span>' + title +
+              return '<li class="song' + (jamLine ? " jam-line" : "") + '"><span>' + title +
                 (it.singers.length ? '<span class="vox-group">' + it.singers.map(voxChip).join("") + "</span>" : "") +
-                (it.note ? ' <span class="song-note">(' + esc(it.note) + ")</span>" : "") +
+                (it.note ? (jamNote ? ' <span class="jam-note">' + esc(it.note) + "</span>" : ' <span class="song-note">(' + esc(it.note) + ")</span>") : "") +
+                (sh.songVids.has(it.key) ? sh.songVids.get(it.key).slice(0, 1).map(v =>
+                  '<button class="song-vid" type="button" data-watch="' + esc(v.id) + '" data-in="' + esc(sh.id) + '" title="Watch ' + esc(it.title) + ' on video" aria-label="Watch ' + esc(it.title) + ' on video">' + PLAY + "</button>").join("") : "") +
                 (it.segue ? '&nbsp;<span class="segue" aria-label="segues into">&rarr;</span>' : "") + "</span></li>";
             }).join("");
-            return '<div class="set"><h3>' + esc(set.name) + "</h3><ol>" + items + "</ol></div>";
+            const setVid = sh.videos.find(v => v.set && norm(v.set) === norm(set.name));
+            return '<div class="set"><h3>' + esc(set.name) +
+              (setVid ? '<button class="set-vid" type="button" data-watch="' + esc(setVid.id) + '" data-in="' + esc(sh.id) + '">' + PLAY + "Watch this set</button>" : "") +
+              "</h3><ol>" + items + "</ol></div>";
           }).join("");
 
           return '<li class="show' + (open ? " open" : "") + '" id="' + esc(sh.id) + '">' +
@@ -696,12 +833,14 @@
                 (sh.unconfirmed ? '<span class="unconf" title="Not yet approved by the band">Unconfirmed setlist</span>' : "") +
                 (q && hits ? '<span class="hits">' + hits + (hits === 1 ? " match" : " matches") + "</span>" : "") +
               "</div>" +
-              '<div class="show-meta">' + (sh.recording ? '<span class="rec-badge" title="Recording available">&#9654;<span class="t"> Recording</span></span>' : "") + '<span class="n">' + (songCount ? songCount + ' songs' : 'No setlist') + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>' +
+              '<div class="show-meta">' + (sh.videos.length ? '<span class="vid-badge" title="' + sh.videos.length + (sh.videos.length === 1 ? " video" : " videos") + '">' + CAM + '<span class="t">Video</span></span>' : "") +
+              (sh.recording ? '<span class="rec-badge" title="Recording available">&#9654;<span class="t"> Recording</span></span>' : "") + '<span class="n">' + (songCount ? songCount + ' songs' : 'No setlist') + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>' +
             "</button>" +
             '<div class="show-body">' +
               (sh.notes ? '<p class="show-notes">' + esc(sh.notes) + "</p>" : "") +
               (sh.unconfirmed && sh.sets.length ? '<p class="unconf-note">Unconfirmed: this setlist hasn\'t been approved by the band yet and may have mistakes.</p>' : "") +
               (sh.recording ? listenHtml(sh) : "") +
+              (sh.videos.length ? watchHtml(sh) : "") +
               (sh.vox.length
                 ? '<div class="vox-key"><span>Vocals:</span>' + sh.vox.map(k => '<span class="k">' + voxChip(k) + (voxName(k) ? esc(voxName(k)) : "") + "</span>").join("") + "</div>"
                 : '<p class="vox-none">No vocal credits for this show yet.</p>') +
@@ -716,7 +855,12 @@
         $("vox-toggle").hidden = !shows.some(s => s.vox.length);
         $("vox").checked = state.vox;
         document.body.classList.toggle("show-vox", state.vox);
+        $("jam-toggle").hidden = !hasJams;
+        $("jams").checked = state.jams;
+        document.body.classList.toggle("show-jams", state.jams);
         $("rec-filter").hidden = !shows.some(s => s.recording);
+        $("vid-filter").hidden = !shows.some(s => s.videos.length);
+        $("vid-filter").setAttribute("aria-pressed", String(state.vid));
         $("sort").innerHTML = "Sort: <span>" + (state.newest ? "Newest first" : "Oldest first") + "</span>";
         $("clear").hidden = !state.q;
         $("kbd").hidden = !!state.q;
@@ -727,7 +871,9 @@
         if (state.year !== "all") u.set("year", state.year);
         if (!state.newest) u.set("sort", "oldest");
         if (state.rec) u.set("rec", "1");
+        if (state.vid) u.set("video", "1");
         if (state.vox) u.set("vox", "1");
+        if (state.jams) u.set("jams", "1");
         const qs = u.toString();
         history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
       }
@@ -745,14 +891,21 @@
       $("clear").addEventListener("click", () => { setQuery(""); qEl.focus(); });
       $("sort").addEventListener("click", () => { state.newest = !state.newest; render(); });
       $("rec-filter").addEventListener("click", () => { state.rec = !state.rec; render(); });
-      $("vox").addEventListener("change", e => {
-        state.vox = e.target.checked;
-        document.body.classList.toggle("show-vox", state.vox);
-        const u = new URLSearchParams(location.search);
-        state.vox ? u.set("vox", "1") : u.delete("vox");
-        const qs = u.toString();
-        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
-      });
+      $("vid-filter").addEventListener("click", () => { state.vid = !state.vid; render(); });
+      const statVid = $("stat-vid");
+      if (statVid) statVid.addEventListener("click", e => { e.preventDefault(); setQuery(""); state.vid = true; render(); $("vid-filter").scrollIntoView({ behavior: "smooth", block: "center" }); });
+      function bindSwitch(id, key, bodyClass) {
+        $(id).addEventListener("change", e => {
+          state[key] = e.target.checked;
+          document.body.classList.toggle(bodyClass, state[key]);
+          const u = new URLSearchParams(location.search);
+          state[key] ? u.set(id, "1") : u.delete(id);
+          const qs = u.toString();
+          history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+        });
+      }
+      bindSwitch("vox", "vox", "show-vox");
+      bindSwitch("jams", "jams", "show-jams");
       $("years").addEventListener("click", e => { const b = e.target.closest("[data-year]"); if (b) { state.year = b.dataset.year; render(); } });
 
       document.addEventListener("keydown", e => {
@@ -760,6 +913,9 @@
       });
 
       document.addEventListener("click", e => {
+        const w = e.target.closest("[data-watch]");
+        if (w) { e.preventDefault(); watch(w.dataset.in, w.dataset.watch); return; }
+
         const song = e.target.closest("[data-song]");
         if (song) {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // let "open in new tab" work
@@ -796,13 +952,14 @@
         }
       });
 
-      function openAndScroll(id) {
+      function openAndScroll(id, quiet) {
         let li = document.getElementById(id);
-        if (!li) { state.q = ""; qEl.value = ""; state.year = "all"; render(); li = document.getElementById(id); }
+        if (!li) { state.q = ""; qEl.value = ""; state.year = "all"; state.rec = false; state.vid = false; render(); li = document.getElementById(id); }
         if (!li) return;
         state.open.add(id);
         li.classList.add("open");
         li.querySelector("[data-toggle]").setAttribute("aria-expanded", "true");
+        if (quiet) { history.replaceState(null, "", location.pathname + location.search + "#" + id); return; }
         li.scrollIntoView({ behavior: "smooth", block: "start" });
         li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
         history.replaceState(null, "", location.pathname + location.search + "#" + id);

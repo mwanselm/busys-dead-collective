@@ -86,7 +86,7 @@
     @media (max-width: 620px) {
       .nav-brand span { display: none; }
       .nav-links { gap: 14px; font-size: 0.88rem; }
-      .nav-links .hide-sm { display: none; }
+      .nav-links .hide-sm, .cta-row .hide-sm { display: none; }
     }
 
     /* Hero: brand on the left, next shows on the right, all above the fold */
@@ -319,11 +319,8 @@
     }
 
     /* Video */
-    .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-    .video-card { border-radius: 12px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
-    .video-card .frame { position: relative; aspect-ratio: 16 / 9; }
-    .video-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .video-card p { padding: 10px 14px; color: var(--muted); font-size: 0.9rem; }
+    .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+    .watch-more { margin-top: 18px; font-weight: 700; }
 
     /* The Vibe */
     .vibe {
@@ -392,6 +389,7 @@
         <p class="sub">Multi-set nights of Dead and Jerry deep cuts in Brooklyn and around NYC. Bring your dancing shoes.</p>
         <div class="cta-row">
           <a class="btn btn-primary" data-ig href="https://www.instagram.com/busysdeadcollective/" target="_blank" rel="noopener">Follow @busysdeadcollective</a>
+          <a class="btn btn-ghost hide-sm" href="#watch" data-needs-video>&#9654; Watch us live</a>
         </div>
       </div>
 
@@ -417,6 +415,7 @@
     <section class="block" id="watch" hidden>
       <h2 class="section-title">Watch</h2>
       <div class="video-grid" id="video-grid"></div>
+      <p class="watch-more"><a href="setlists.html?video=1" id="watch-more">See all <span id="video-count"></span> videos with their setlists &rarr;</a></p>
     </section>
 
     <section class="block" id="vibe">
@@ -492,12 +491,11 @@
       document.getElementById("upcoming").innerHTML = BDC.render(upcoming, false);
       document.getElementById("no-shows").hidden = upcoming.length > 0;
 
-      const vids = VIDEOS.filter(v => v.id && v.id.trim());
+      const vids = BDC.featured();
       if (vids.length) {
-        document.getElementById("video-grid").innerHTML = vids.map(v =>
-          '<div class="video-card"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id.trim()) +
-          '" title="' + BDC.esc(v.caption) + '" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div><p>' + BDC.esc(v.caption) + '</p></div>'
-        ).join("");
+        document.getElementById("video-grid").innerHTML = vids.map(v => BDC.videoCard(v, { setlist: "setlists.html" })).join("");
+        document.getElementById("video-count").textContent = BDC.videos().length;
+        document.getElementById("watch-more").parentNode.hidden = BDC.videos().length <= vids.length;
         document.getElementById("watch").hidden = false;
       } else {
         document.querySelectorAll("[data-needs-video]").forEach(el => el.hidden = true);

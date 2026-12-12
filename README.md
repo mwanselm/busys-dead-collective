@@ -10,7 +10,7 @@ This README is the handoff document. It's written so that a person or an AI assi
 
 | Page | Audience | Purpose |
 |---|---|---|
-| `index.html` | **Fans** | Short and fun. Upcoming shows are visible without scrolling, plus Follow on Instagram, the "Vibe" cards, and videos once added. **No booking or press content**, apart from one small footer link to the press kit. |
+| `index.html` | **Fans** | Short and fun. Upcoming shows are visible without scrolling, plus Follow on Instagram, the featured videos ("Watch"), and the "Vibe" cards. **No booking or press content**, apart from one small footer link to the press kit. |
 | `setlists.html` | **Fans** | Every setlist, searchable by song, venue or year. It has song stats ("played at N shows"), clickable songs, year and "with recordings" filters, shareable links to each show, and an Archive.org player for shows that have recordings. |
 | `epk.html` | **Promoters, venues, sound engineers** | Electronic press kit: bio, highlights, rooms played, upcoming and recent shows, booking contact, logos and brand colors, full technical rider (stage plot, input list, monitor mixes), and the PDF rider download. |
 
@@ -62,7 +62,21 @@ Edit **`assets/shows.js`**, and only that file. One line per show:
   - `epk.html` shows "On the Calendar" (upcoming) and "Recent Shows" (last 8).
 
 ### Add YouTube videos
-In **`assets/shows.js`**, section 2 `VIDEOS`, fill in `id` with the part after `v=` in a YouTube URL (`https://www.youtube.com/watch?v=THIS_PART`). The video appears on **both** pages. The Watch sections and the Watch nav link stay hidden until at least one `id` is set.
+All videos live in **`assets/shows.js`**, section 2 `VIDEOS`, one line each:
+
+```js
+{ id: "wi3_zEfXZSQ", title: "Hell in a Bucket", date: "2025-03-29", venue: "The Sultan Room", songs: ["Hell in a Bucket"], length: "15:07", by: "Jeff Moses", featured: true },
+```
+
+- `id`: the part after `v=` in the YouTube URL (`https://www.youtube.com/watch?v=THIS_PART`).
+- `date` + `venue`: must match the show in `assets/setlists.js` exactly. That's how the video attaches to its setlist. If the gig isn't in setlists.js yet, add it (with `sets: []` if there's no setlist).
+- `songs` (optional): songs in the clip, spelled exactly like the setlist. Each one gets a red play button next to it in the setlist, and the song's search card gets a "Watch" button.
+- `set` (optional): for a full-set video, the set's name (`"Set 1"`). That set gets a "Watch this set" button.
+- `featured: true`: shows on the main page and press kit "Watch" sections, in the order listed. Keep it to about four.
+
+Where videos appear: the main page's **Watch** section (plus a "Watch" nav link and a "Watch us live" button), the press kit's **Watch** section, and the **Setlists** page (a red "Video" badge on the show, the players inside it, a "With video" filter, and a "videos" count at the top). Videos load as thumbnails and only load YouTube when someone presses play, so adding lots doesn't slow the site.
+
+Only add videos of Busy's Dead Collective. A different band called "The Dead Collective" (Leeds, UK) also shows up in YouTube searches.
 
 ### The scrolling banner (main page)
 The banner announces the **next upcoming show**, built automatically from `SHOWS` in `assets/shows.js`: date, venue, neighborhood, the note, and "Tickets on sale", "Sold out" or "Free show" when set. It says "Tonight" on the day of a show and "Tomorrow" the day before, and moves on to the following show by itself. Tapping it opens the ticket link if there is one; otherwise it jumps to the show list.
@@ -81,6 +95,7 @@ Edit **`assets/setlists.js`**. Copy an existing `{ ... },` block and change it. 
   - a `>` at the end means a segue. **No `>` means a hard stop.** Copy the band's segue marks exactly; never add or remove arrows to make a setlist "flow".
   - `[square brackets]` hold a note, like `[inverted]` or `[ending only]`
   - a line starting with `--` is a label inside a set, like `-- Acoustic --`
+  - **jam details** go in `[square brackets]` on a `Jam`, `Drums` or `Space` line (e.g. `"Jam [C7 short jam > Gm7] >"`), or in any note containing the word "jam" (e.g. `"Bertha [jam before the second verse]"`). They only appear when visitors turn on the tie-dye **"Show the jams"** switch. With it off, a `Jam` line that has details is hidden completely, so the setlist reads as songs and arrows; a plain `"Jam >"` with no details always shows.
   - initials in `{curly braces}` say who sang it, like `"Jack Straw {M} >"` or `{M,B}` for two singers. This is optional; shows without initials just don't show vocal credits.
 - **Singer key:** the `SINGERS` list at the top of `setlists.js` maps initials to names, e.g. `B: "Name"`. While a name is blank, the page shows only the initial. Visitors turn credits on with the **"Show who sang"** switch, which only appears once at least one show has initials.
 - **Spell song titles the same way every time** (the full official title, e.g. `Truckin'`, `The Greatest Story Ever Told`, `Dancing in the Street`). Search and the "played at N shows" counts group songs by title.
@@ -196,7 +211,6 @@ Save the result at the repo root under the exact same file name.
 ## Before / after going live
 
 - [x] Link previews use the full URL `https://mwanselm.github.io/busys-dead-collective/assets/og-image.jpg`. If the site moves to its own domain, update `og:image` and `og:url` in all three pages.
-- [ ] Add YouTube video IDs when you have them.
 - [ ] Add real band photos (none yet). The best candidates from Instagram are:
   - the (Le) Poisson Rouge stage shot (6/14/2026)
   - the Bowery Palace group photo (12/1/2026)

@@ -265,9 +265,10 @@
     /* Video */
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
     }
+    .watch-more { margin-top: 16px; font-weight: 700; }
 
     .video-card {
       background: var(--surface);
@@ -508,6 +509,7 @@
     <section id="watch" hidden>
       <h2>Watch</h2>
       <div class="video-grid" id="video-grid"></div>
+      <p class="watch-more"><a href="setlists.html?video=1" id="watch-more">All <span id="video-count"></span> videos, matched to their setlists &rarr;</a></p>
     </section>
 
     <!-- BIO -->
@@ -567,6 +569,8 @@
             <li>Sugar Mouse</li>
             <li>Home Sweet Home</li>
             <li>Berlin</li>
+            <li>Alphaville</li>
+            <li>7 Willow (Port Chester)</li>
           </ul>
         </div>
 
@@ -849,28 +853,11 @@
     })();
 
     (function () {
-      const vids = EPK.videos.filter(v => v.id && v.id.trim());
+      const vids = BDC.featured();
       if (vids.length) {
-        const grid = document.getElementById("video-grid");
-        vids.forEach(v => {
-          const card = document.createElement("div");
-          card.className = "video-card";
-          const wrap = document.createElement("div");
-          wrap.className = "video-wrapper";
-          const f = document.createElement("iframe");
-          f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id.trim());
-          f.title = "Busy's Dead Collective — " + v.caption;
-          f.allow = "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-          f.referrerPolicy = "strict-origin-when-cross-origin";
-          f.allowFullscreen = true;
-          f.loading = "lazy";
-          wrap.appendChild(f);
-          const cap = document.createElement("div");
-          cap.className = "video-caption";
-          cap.textContent = v.caption;
-          card.append(wrap, cap);
-          grid.appendChild(card);
-        });
+        document.getElementById("video-grid").innerHTML = vids.map(v => BDC.videoCard(v, { setlist: "setlists.html" })).join("");
+        document.getElementById("video-count").textContent = BDC.videos().length;
+        document.getElementById("watch-more").parentNode.hidden = BDC.videos().length <= vids.length;
         document.getElementById("watch").hidden = false;
       } else {
         document.querySelectorAll("[data-needs-video]").forEach(el => el.hidden = true);
