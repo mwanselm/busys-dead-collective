@@ -24,6 +24,7 @@
      city:    neighborhood or address
      note:    optional, e.g. "Doors 7 PM • 2 sets • w/ DJ Eat Records"
      tickets: optional ticket link; leave "" and no button shows
+     ig:      optional Instagram handle for the venue, e.g. "thechelseabell" (shows as a link)
      status:  optional: "sold out", "free", or ""
 
    Example:
@@ -32,9 +33,9 @@
 const SHOWS = [
   { date: "2027-03-13", venue: "Union Pool", city: "Williamsburg, Brooklyn", note: "7 PM", tickets: "", status: "" },
   { date: "2027-02-04", venue: "Nublu", city: "East Village, Manhattan", note: "8 PM", tickets: "", status: "" },
-  { date: "2027-01-10", venue: "The Sultan Room", city: "Bushwick, Brooklyn", note: "7 PM", tickets: "", status: "" },
+  { date: "2027-01-10", venue: "The Sultan Room", city: "Bushwick, Brooklyn", note: "7 PM", tickets: "https://link.dice.fm/v9e5ad3d070b?dice_id=v9e5ad3d070b", status: "" },
   { date: "2027-01-02", venue: "Alphaville", city: "Bushwick, Brooklyn", note: "Phish 100th show after-party • 11:30 PM", tickets: "", status: "" },
-  { date: "2026-12-30", venue: "Chelsea Bell", city: "316 8th Ave, Manhattan", note: "Phish pre-party • 5 PM", tickets: "", status: "" },
+  { date: "2026-12-30", venue: "Chelsea Bell", city: "316 8th Ave, Manhattan", note: "Phish pre-party • 5 PM", ig: "thechelseabell", tickets: "", status: "" },
   { date: "2026-11-28", venue: "Bowery Palace", city: "327 Bowery, Manhattan", note: "7 PM", tickets: "", status: "" },
   { date: "2026-10-17", venue: "The Sultan Room Rooftop", city: "Bushwick, Brooklyn", note: "2 sets • w/ DJ Eat Records", tickets: "", status: "" },
   { date: "2026-08-27", venue: "The Cobra Club", city: "Bushwick, Brooklyn", note: "8 PM", tickets: "", status: "free" },
@@ -138,6 +139,9 @@ const BDC = (function () {
     const dow = d.toLocaleDateString("en-US", { weekday: "short" });
     const md = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
     const status = (s.status || "").toLowerCase();
+    const handle = String(s.ig || "").replace(/^@/, "").trim();
+    const igLink = handle ? '<a href="https://www.instagram.com/' + encodeURIComponent(handle) + '/" target="_blank" rel="noopener">@' + esc(handle) + '</a>' : "";
+    const extra = [s.note ? esc(s.note) : "", igLink].filter(Boolean).join(" &bull; ");
     let action = "";
     if (status === "sold out") action = '<span class="tag sold">Sold Out</span>';
     else if (!isPast && s.tickets) action = '<a class="tix" href="' + esc(s.tickets) + '" target="_blank" rel="noopener">Tickets</a>';
@@ -145,7 +149,7 @@ const BDC = (function () {
     return '<li class="show">' +
       '<div class="date"><div class="dow">' + dow + '</div><div class="md">' + md + '</div><div class="yr">' + d.getFullYear() + '</div></div>' +
       '<div class="show-info"><strong>' + esc(s.venue) + '</strong><span class="where">' + esc(s.city) + '</span>' +
-      (s.note ? '<br><span class="note">' + esc(s.note) + '</span>' : "") + '</div>' +
+      (extra ? '<br><span class="note">' + extra + '</span>' : "") + '</div>' +
       '<div class="show-action">' + action + '</div></li>';
   }
 
